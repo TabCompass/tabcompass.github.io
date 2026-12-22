@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn TabCompass step by step: install, run a first evaluation, read the ranking and diagnostics, predict new rows, and use TabCUQ.">
+  <meta name="theme-color" content="#142d35">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <title>Quick Start — TabCompass</title>
+  <link rel="alternate" hreflang="zh-Hans" href="zh/guide.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Download</a><a href="about.html">About</a></nav>
+      <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><span lang="en" aria-current="page">English</span><a href="zh/guide.html" lang="zh-CN" data-lang-switch>简体中文</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-head wide-heading"><div class="shell"><h1>Run your first comparison</h1><p class="lede">Use the built-in Iris dataset to compare three classifiers. No coding or pretrained weights are required for the evaluation.</p></div></section>
+ <ol class="shell walkthrough"><li id="step-1"><span>1</span><div><h2>Download the right ZIP</h2><p>In the download area select your system, then Python or R. Both use the same local Python engine. Keep the entire extracted folder together.</p><a href="download.html?interface=py">Python <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>　<a href="download.html?interface=r">R <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li><li id="step-2"><span>2</span><div><h2>Open the local workbench</h2><p>For Python, start in the extracted folder. For R, open its R subfolder first. On Windows double-click Start Windows.cmd. On macOS open Start macOS.command. On Linux run the command below in the appropriate folder.</p><div class="codewrap"><button class="copy" data-copy type="button" data-copied="Copied">Copy</button><pre class="code"><code>sh &quot;Start Linux.sh&quot;</code></pre></div><p>Keep the launcher open. Initial setup needs internet. If Python is missing, Y requests a private Python 3.12 installation. Wait for the local browser tab to open.</p><a href="workbench.html#troubleshooting">Trouble launching?</a></div></li><li id="step-3"><span>3</span><div><h2>Compare three models on Iris</h2><p>Choose Iris under Evaluation, keep the suggested species target and select classification. Select Linear model (logistic regression for this task), Decision tree and K-nearest neighbors. These three work without pretrained weights. Select Run comparison.</p><div class="two-details">
+  <figure class="shot control-detail"><a href="assets/img/qs-results.png" data-zoom style="aspect-ratio:314/248">
+   <img loading="lazy" src="assets/img/qs-results.png" alt="Choose Iris species. Set the task to Classification and the target to Species." style="width:412.7389%;left:-7.9618%;top:-37.5000%">
+   <i aria-hidden="true" style="left:2.8662%;top:39.1129%;width:94.2675%;height:58.4677%"></i></a>
+   <figcaption>Choose Iris species. Set the task to Classification and the target to Species.</figcaption></figure>
+  <figure class="shot control-detail"><a href="assets/img/qs-results.png" data-zoom style="aspect-ratio:314/248">
+   <img loading="lazy" src="assets/img/qs-results.png" alt="Check the three models and select Run comparison." style="width:412.7389%;left:-7.9618%;top:-146.7742%">
+   <i aria-hidden="true" style="left:2.8662%;top:74.1935%;width:85.6688%;height:22.1774%"></i></a>
+   <figcaption>Check the three models and select Run comparison.</figcaption></figure>
+ </div></div></li><li id="step-4"><span>4</span><div><h2>Read the results</h2><p>Find Model comparison. Check the test size and the primary metric first. Under Rank by, select ROC AUC to compare class separation. The leading model updates without refitting. Open Diagnostic plots to see the confusion matrix for each model.</p><figure class="shot control-detail"><a href="assets/img/qs-results.png" data-zoom style="aspect-ratio:894/347">
+   <img loading="lazy" src="assets/img/qs-results.png" alt="Open Rank by to change the metric. Linear stack combines the selected models." style="width:144.9664%;left:-42.0582%;top:-104.3228%">
+   <i aria-hidden="true" style="left:1.4541%;top:11.8156%;width:27.7405%;height:12.6801%"></i></a>
+   <figcaption>Open Rank by to change the metric. Linear stack combines the selected models.</figcaption></figure><p>On this split, 39 flowers were held out. A score of 97.436% means 38 of 39 predictions were correct. One more correct prediction would tie the top score.</p><a href="metrics.html#roc-auc">How to read AUC<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li><li id="step-5"><span>5</span><div><h2>Repeat with your own table</h2><p>Upload a CSV or Excel table. Choose the target, exclude identifiers and columns known only after the outcome, then choose the split. Keep a person’s repeated visits in one group. For forecasts, hold out later dates. Export the script from Experiment history and keep the original input. Use Exit when finished.</p><a href="examples.html">See how a split changes the question<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li></ol>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. Nothing is uploaded; results stay on your machine.</p>
+        </div>
+        <div class="footer-col">
+          <h4>User Guide</h4>
+<a href="download.html">Install and launch</a><a href="guide.html">First evaluation</a><a href="workbench.html#validate">Read the results</a><a href="workbench.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+<a href="examples.html">Examples</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="download.html">Python & R downloads</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Internal evaluation only</span></div>
+    </div>
+  </footer>
+  <dialog id="screenshot" aria-label="Enlarged screenshot"><div class="zoom-bar"><button type="button" data-size>Original size</button><button type="button" data-close>Close ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
+</body>
+</html>

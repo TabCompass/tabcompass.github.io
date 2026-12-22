@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detailed TabCompass 1.0.0 guide: data, models, validation, interpretation, prediction and inference.">
+  <meta name="theme-color" content="#142d35">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <title>User Guide | TabCompass</title>
+  <link rel="alternate" hreflang="zh-Hans" href="zh/workbench.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html" aria-current="page">User Guide</a><a href="metrics.html">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Download</a><a href="about.html">About</a></nav>
+      <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><span lang="en" aria-current="page">English</span><a href="zh/workbench.html" lang="zh-CN" data-lang-switch>简体中文</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+
+<section class="page-head wide-heading">
+  <div class="shell">
+
+    <h1>User Guide</h1>
+    <p class="lede">Find a step for TabCompass 1.0.0. Click a screenshot to enlarge it. Some labels may differ across builds.</p>
+  </div>
+</section>
+
+<div class="shell"><nav class="toc" aria-label="User Guide sections" data-toc>
+
+  <a href="#data">Select data</a>
+  <a href="#models">Choose models</a>
+  <a href="#validate">Validate and compare</a>
+  <a href="#interpret">Interpret a model</a>
+  <a href="#predict">Predict and reproduce</a>
+  <a href="#inference">Intervals</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+</nav></div>
+
+<section class="section" id="data">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Select data</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/wb-datasets.png" data-zoom title="Enlarge screenshot"><img src="assets/img/wb-datasets.png" width="3000" height="1900" alt="TabCompass dataset library" loading="lazy"></a><figcaption><b>Dataset library.</b> Filter examples or upload your own table.</figcaption></figure>
+    <p>Open <b>Library &rarr; Datasets</b> to filter examples by domain, task, size or access. Choose a row to read the description and target. Bundled examples and external UCI records are listed side by side; external rows keep their source and import notes.</p>
+    <ul class="tick-list">
+      <li>Upload CSV, TSV, TXT, XLSX or JSON with <b>unique column names</b>. Multi-sheet workbooks require the sheet first.</li>
+      <li>Default file limit is <b>200 MiB</b>, adjustable from 1 to 2048 MiB. Unpacked Excel is bounded between 100 and 2048 MiB.</li>
+      <li>Random sampling happens before splitting in evaluation; in prediction only the training table is sampled and every test row is kept. Sampling preserves source order, and exported row numbers start at 1.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="models">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Choose models</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/wb-models.png" data-zoom title="Enlarge screenshot"><img src="assets/img/wb-models.png" width="3000" height="1900" alt="TabCompass model library" loading="lazy"></a><figcaption><b>Model library.</b> Ready models and setup options for the selected task and device.</figcaption></figure>
+    <p>Linear models, decision trees and K-nearest neighbors run locally without downloading weights. Use <b>Add models from the library</b> for everything else.</p>
+    <ul class="tick-list">
+      <li>The library groups models into <b>foundation models, neural networks and classical methods</b>. Click a group name to collapse it; search temporarily reveals matching groups.</li>
+      <li><b>Check download access</b> tests the software and weight sources without downloading anything.</li>
+      <li>Evaluation and Prediction keep <b>independent model selections</b>. Regression models that support intervals carry a <b>UQ</b> label.</li>
+      <li>Ten pretrained releases can be downloaded automatically; twelve require authorized local files. Terms are shown per model.</li>
+      <li>Backend packages for TabICL, TabDPT, Kumo and TabM install into separate managed environments; the R and Python launchers share one compatible Python engine.</li>
+    </ul>
+    <h3 id="import">Prepare or import a model</h3>
+ <p>In Library → Models, select a name to check its publisher, version, license and supported tasks. Check download access tests connectivity. If it fails, check the source address, local connection and available storage. Inspect the existing files and progress before retrying.</p>
+ <p>Choose Install model, confirm the task and wait for verification. For models requiring authorization, obtain the files directly from the publisher under its terms. Select the requested files or directory in the importer. Check the ready state before adding the model.</p>
+ <details class="expand"><summary>Using your own trained model</summary>
+ <p>Choose Upload your own model, then select the architecture and format. Both interfaces accept the same formats.</p>
+ <ul class="tick-list">
+ <li><b>Safetensors</b> · Prepare the base configuration. Export the complete fine-tuned parameters with matching names, types and shapes. A LoRA delta alone or a pickle checkpoint will fail.</li>
+ <li><b>ONNX</b> · Use one inference graph with weights, up to 512 MiB. Specify the task and feature order with label_onnx. For a direct classifier the output probabilities must follow the declared class order.</li>
+ <li><b>NPZ</b> · Export a fitted scikit-learn MLP or supported linear pipeline with named numeric columns. The example assumes fitted_pipeline was already trained on independent data.</li></ul>
+ <div class="codewrap"><button class="copy" data-copy type="button" data-copied="Copied">Copy</button><pre class="code"><code>from tabcompass import export_custom_mlp
+export_custom_mlp(fitted_pipeline, &quot;my-network.npz&quot;)</code></pre></div>
+ <p>Select my-network.npz in the importer. Verify the column names. Data used to fit the imported weights must stay out of the test set. See packages/custom-models.md in the ZIP for the complete export contracts.</p></details>
+  </div>
+</section>
+
+<section class="section" id="validate">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Validate and compare</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/qs-evaluation.png" data-zoom title="Enlarge screenshot"><img src="assets/img/qs-evaluation.png" width="3000" height="2098" alt="TabCompass evaluation settings" loading="lazy"></a><figcaption><b>Experiment settings.</b> Dataset, task, target column, models and advanced settings.</figcaption></figure>
+      
+      <figure class="shot"><a href="assets/img/metrics-table.png" data-zoom title="Enlarge screenshot"><img src="assets/img/metrics-table.png" width="2682" height="1041" alt="TabCompass ranking and full metrics table" loading="lazy"></a><figcaption><b>Ranking and all metrics.</b> Rank by updates the table and the leader shown above it.</figcaption></figure>
+    <p>The initial ranking uses accuracy for classification and RMSE for regression. Use <b>Rank by</b> in the results to change the metric. In <b>Advanced settings</b>, select a device, a per-model time limit and the split.</p>
+    <ul class="tick-list">
+      <li>Splits include random holdout, date or numeric extrapolation, K-fold, repeated holdout, grouped K-fold and rolling time validation. Equal split values stay on the same side. For future observations, split by time; for repeated entities, group the folds.</li>
+      <li>With <b>Auto</b> selected, a GPU memory or device error releases the worker and retries on CPU once within the remaining time. Apple silicon can check MPS when a model supports it.</li>
+      <li>Pearson r&sup2; squares the correlation within each split, then averages the results. It can hide systematic bias. Check MAE and RMSE too.</li>
+      <li><b>Add models</b> extends a finished experiment: matching data and settings reuse saved predictions and recompute only rankings and combination weights. Earlier experiments are preserved; old single-model results offer <b>Compare individual models only</b>.</li>
+      <li>In the results, open <b>Choose metrics</b> to tick columns or <b>Select all metrics</b>. The ranking column stays first. Changing columns never refits models. In the CSV, <code>rank</code> is the primary metric and <code>display_rank</code> the current selection.</li>
+      <li><b>Stacking</b>: with two classical and two foundation models, auto mode fits a traditional stack, a foundation stack and an all-model stack. Automatic tuning uses only the current split&rsquo;s training labels. Weights are shown under <b>Stacking weights and tuning results</b>.</li>
+      <li>The progress panel keeps an estimated progress bar moving smoothly beside confirmed step counts, so both views stay visible during a run.</li>
+    </ul>
+    <h3 id="outputs">Read labels, probabilities and intervals</h3>
+ <p><b>Classification</b> · Compare labels with accuracy or macro F1. Check ROC AUC under Rank by. In Prediction, request class probabilities and inspect each class or export the results. If three probabilities are 0.62, 0.30 and 0.08, the first class ranks highest. Probability quality can be checked with log loss and calibration. Label-only models cannot return these values.</p>
+ <p><b>Regression</b> · In Model ranking choose Point prediction to compare numerical errors such as MAE or RMSE. Choose Distribution prediction for quantile losses and calibration. A dash indicates missing or unsupported output.</p>
+ <p>A sample-index plot counts the held-out rows in the current view. Check the split and actual count before reading the horizontal axis. A 25% holdout from 12,000 rows can yield 3,000 points. <a href="examples.html#boxplot">Read a real error box plot</a></p>
+  </div>
+</section>
+
+<section class="section section-alt" id="interpret">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Interpret a model</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/confusion-matrix.png" data-zoom title="Enlarge screenshot"><img src="assets/img/confusion-matrix.png" width="2682" height="933" alt="Iris confusion matrix" loading="lazy"></a><figcaption><b>Confusion matrix.</b> Observed rows versus predicted columns.</figcaption></figure>
+      
+      <figure class="shot"><a href="assets/img/diagnostic-boxplot.png" data-zoom title="Enlarge screenshot"><img src="assets/img/diagnostic-boxplot.png" width="2682" height="1026" alt="Per-row loss box plot" loading="lazy"></a><figcaption><b>Per-row loss.</b> Box plots show the spread of each model&rsquo;s row errors.</figcaption></figure>
+    <p>Pick a model and split in the comparison, then choose <b>Interpret model</b>. The run reuses that split and samples held-out rows; the panel shows the actual sample size.</p>
+    <div class="cards">
+      <article class="card"><h3>Permutation importance</h3><p>Shuffles each column and reports the mean increase in classification error (percentage points) or regression RMSE.</p></article>
+      <article class="card"><h3>PDP &amp; ICE</h3><p>How the prediction moves with one feature: PDP is the average, ICE shows each row. Pick a class to inspect probabilities.</p></article>
+      <article class="card"><h3>Tree SHAP</h3><p>For XGBoost: signed contributions add to the base value to recover the raw prediction. Classification uses raw margins.</p></article>
+    </div>
+    <div class="warn" style="margin-top:14px"><span class="note-title">Not causation</span>These views describe model behaviour. They do not establish causal effects, and sampled or stochastic refits can differ from the full test result.</div>
+  </div>
+</section>
+
+<section class="section" id="predict">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Predict and reproduce</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/wb-prediction.png" data-zoom title="Enlarge screenshot"><img src="assets/img/wb-prediction.png" width="3000" height="1900" alt="TabCompass prediction page" loading="lazy"></a><figcaption><b>Prediction.</b> Upload a training table and test rows, then export predictions.</figcaption></figure>
+    <p>Reuse one split&rsquo;s plan to refit base learners on its training rows, or open <b>Prediction</b> and upload a training table plus a test table with matching column names.</p>
+    <ul class="tick-list">
+      <li>A preview shows up to 100 rows. The exported CSV keeps all test rows in source order.</li>
+      <li>Large result links are temporary: the three most recent downloads are kept while the server runs.</li>
+      <li><b>Experiment history</b> compares two runs, restores settings and exports Python or R scripts. Reproduction needs the original table and any external model files.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="inference">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Confidence intervals and prediction intervals</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/cuq-setup.png" data-zoom title="Enlarge screenshot"><img src="assets/img/cuq-setup.png" width="3888" height="4011" alt="TabCUQ settings" loading="lazy"></a><figcaption><b>TabCUQ settings.</b> The concrete strength example compares 95% confidence intervals from three models for the same held-out rows.</figcaption></figure>
+      
+      <figure class="shot"><a href="assets/img/cuq-coverage.png" data-zoom title="Enlarge screenshot"><img src="assets/img/cuq-coverage.png" width="2676" height="2649" alt="TabCUQ coverage comparison" loading="lazy"></a><figcaption><b>TabCUQ simulation.</b> Compare three models using 50 context observations. The summary shows coverage and mean interval width for the selected model.</figcaption></figure>
+      
+      <figure class="shot"><a href="assets/img/cuq-plot.png" data-zoom title="Enlarge screenshot"><img src="assets/img/cuq-plot.png" width="2676" height="2094" alt="TabCUQ first sample plot" loading="lazy"></a><figcaption><b>First sample intervals.</b> True mean, estimated mean and 95% pointwise interval.</figcaption></figure>
+    <p>Select <b>Uncertainty quantification</b>. Two interval methods answer different questions:</p>
+    <div class="cards">
+      <article class="card"><h3>TabCUQ</h3><p>Pointwise confidence intervals for the <b>conditional mean</b>, using cross-fitting and a wild bootstrap. Compare models and context sizes; simulated data reports empirical coverage.</p></article>
+      <article class="card"><h3>Split Conformal</h3><p>Prediction intervals for a <b>new observation</b>, with the width set by a separate calibration sample and one fit per repetition.</p></article>
+    </div>
+    <ul class="tick-list" style="margin-top:14px">
+      <li>For real regression data, choose <b>Rows for intervals &rarr; Choose row numbers</b> and enter <code>2, 5, 8-10</code>, or tick rows in the preview. Row 1 is the first record after the header. Selected rows are excluded from fitting and calibration.</li>
+      <li>Coverage is pointwise and estimated relative to the true conditional mean (TabCUQ) or the actual new outcome (Split Conformal, on simulated data). A prediction interval concerns one outcome; a confidence interval concerns a mean.</li>
+      <li>The library offers 44 regression UQ options and four classification-only entries. Each model and context-size combination gets 120 seconds by default; large models may need more time.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="troubleshooting">
+  <div class="shell">
+    <header class="section-head">
+
+      <h2>Troubleshooting</h2>
+    </header>
+      <figure class="shot"><a href="assets/img/wb-guide.png" data-zoom title="Enlarge screenshot"><img src="assets/img/wb-guide.png" width="3000" height="1900" alt="TabCompass built-in guide" loading="lazy"></a><figcaption><b>In-app guide.</b> The workbench has a built-in Guide tab for on-screen help.</figcaption></figure>
+    <table class="trouble-table">
+      <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><th>Run stays disabled</th><td>A dataset, a target column and at least one model must be selected.</td></tr>
+        <tr><th>A model is unavailable</th><td>Prepare it in Library &rarr; Models, or choose a ready model on this device.</td></tr>
+        <tr><th>Launcher cannot find Python</th><td>Press <b>Y</b> to download private Python 3.12, or install 64-bit Python 3.10&ndash;3.13 and start again.</td></tr>
+        <tr><th>R launcher cannot find R or Shiny</th><td>Install R 4.1+, or press <b>S</b> to select your Rscript and <b>D</b> to download private R and Shiny.</td></tr>
+        <tr><th>Restart says TabCompass is still running</th><td>Wait for training, downloads and writes to finish, then choose Exit. Busy restarts are refused and the previous build is kept for recovery.</td></tr>
+        <tr><th>CUDA / MPS not available</th><td>Use Auto-detect or CPU. A GPU changes speed, not metric definitions.</td></tr>
+        <tr><th>GPU out of memory</th><td>The task releases its resources and retries once on CPU within the remaining time.</td></tr>
+        <tr><th>macOS XGBoost is missing <code>libomp.dylib</code></th><td>Check the selected Python architecture and environment. With matching Homebrew, run <code>brew install libomp</code> and retry.</td></tr>
+        <tr><th>Linux R reports <code>cannot create fifo</code></th><td>Start R with <code>TMPDIR=/tmp R</code>, or let the launcher pick a compatible temporary directory.</td></tr>
+        <tr><th>TabICL / TabDPT want a managed virtual environment</th><td>Close the old workbench, start the updated copy and retry the model library. The cached checkpoints stay.</td></tr>
+        <tr><th>Version updates and model weights</th><td>Weights downloaded earlier are detected and reused, so saved models do not need to be downloaded again.</td></tr>
+        <tr><th>Old results</th><td>Open Experiment history. Compatible earlier predictions and single-model results can still be compared.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. Nothing is uploaded; results stay on your machine.</p>
+        </div>
+        <div class="footer-col">
+          <h4>User Guide</h4>
+<a href="download.html">Install and launch</a><a href="guide.html">First evaluation</a><a href="workbench.html#validate">Read the results</a><a href="workbench.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+<a href="examples.html">Examples</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="download.html">Python & R downloads</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Internal evaluation only</span></div>
+    </div>
+  </footer>
+  <dialog id="screenshot" aria-label="Enlarged screenshot"><div class="zoom-bar"><button type="button" data-size>Original size</button><button type="button" data-close>Close ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
+</body>
+</html>

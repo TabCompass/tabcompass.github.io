@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Definitions, formulas and cautions for every metric TabCompass reports: accuracy, F1, AUC, log loss, RMSE, CRPS, pinball loss, coverage and more.">
+  <meta name="theme-color" content="#142d35">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <title>Metrics reference — TabCompass</title>
+  <link rel="alternate" hreflang="zh-Hans" href="zh/metrics.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html" aria-current="page">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Download</a><a href="about.html">About</a></nav>
+      <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><span lang="en" aria-current="page">English</span><a href="zh/metrics.html" lang="zh-CN" data-lang-switch>简体中文</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+
+<section class="page-head wide-heading">
+  <div class="shell">
+
+    <h1>Understand your scores</h1>
+    <p class="lede">Filter by task or search by name. Open a definition for the formula, interpretation and common pitfalls.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="note" style="margin-bottom:26px">
+      <span class="note-title">Primary metric and display ranking</span>
+      The <b>primary metric</b> sets the initial ranking. Change <b>Rank by</b> to update the table and the models shown first. The workbench reuses the same predictions and preserves the original metric.
+    </div>
+    <div class="metric-route"><strong>Choose the question first</strong><p>Classification uses labels or probabilities. For regression, compare point errors with RMSE or MAE, and distributions with CRPS or quantile loss.</p><a href="workbench.html#outputs">Find AUC in the workbench</a> · <a href="examples.html#boxplot">Read an error box plot</a></div>
+    <div class="searchline"><input type="search" data-search placeholder="Search metrics, e.g. AUC" aria-label="Search metrics"><span aria-live="polite" data-count></span></div>
+    <div class="filters" data-filters role="group" aria-label="Filter metrics">
+      <button type="button" data-filter="all" aria-pressed="true">All metrics</button>
+      <button type="button" data-filter="classification" aria-pressed="false">Classification</button>
+      <button type="button" data-filter="regression" aria-pressed="false">Regression</button>
+      <button type="button" data-filter="diagnostics" aria-pressed="false">Diagnostics</button>
+      <button type="button" data-filter="tabcuq" aria-pressed="false">TabCUQ</button>
+    </div>
+
+    <p data-empty hidden>No matches. Try All or clear the search.</p><div class="metric-grid">
+
+
+      <article class="metric" data-metric data-group="classification" id="accuracy">
+        <div class="metric-head">
+          
+          <h3>Accuracy</h3>
+          <p>Share of test rows that are classified correctly.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">Accuracy = (1/m) &Sigma; 1(ŷ<sub>i</sub> = y<sub>i</sub>)</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1</dd>
+              <dt>Direction</dt><dd>Higher is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> The most intuitive score when classes are balanced and every mistake costs the same. It is the default primary metric for classification.</p>
+            <p><strong>When it misleads.</strong> When one class is rare. A model that always predicts the majority class can look accurate while never finding the class you care about. Check balanced accuracy and the confusion matrix before trusting it.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="balanced-accuracy">
+        <div class="metric-head">
+          
+          <h3>Balanced accuracy</h3>
+          <p>Average recall across classes, so each class counts equally.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">BA = (1/K) &Sigma;<sub>k</sub>  TP<sub>k</sub> / (TP<sub>k</sub> + FN<sub>k</sub>)</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1</dd>
+              <dt>Direction</dt><dd>Higher is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As the classification score to use when class frequencies are uneven. For a balanced binary problem it equals accuracy; the gap between the two is a quick measure of how much prevalence is helping a model.</p>
+            <p><strong>When it misleads.</strong> When some classes have very few rows: their recall is noisy and can dominate the average. Report per-class recall alongside it.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="macro-f1">
+        <div class="metric-head">
+          
+          <h3>Macro F1</h3>
+          <p>Average of the per-class F1 scores, treating every class equally.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">F1<sub>k</sub> = 2 P<sub>k</sub> R<sub>k</sub> / (P<sub>k</sub> + R<sub>k</sub>);   Macro-F1 = (1/K) &Sigma;<sub>k</sub> F1<sub>k</sub></p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1</dd>
+              <dt>Direction</dt><dd>Higher is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> When you need one number that balances precision and recall in a multiclass problem with uneven support. It is unweighted, so a rare class matters as much as a common one.</p>
+            <p><strong>When it misleads.</strong> If you actually care about overall volume: macro F1 deliberately ignores class size. It is also not a probability score, so do not compare it with log loss or Brier.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="roc-auc">
+        <div class="metric-head">
+          
+          <h3>ROC AUC</h3>
+          <p>Chance that a positive ranks above a negative, with half credit for ties.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">AUC = P(s<sub>+</sub> &gt; s<sub>−</sub>) + ½ P(s<sub>+</sub> = s<sub>−</sub>)</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1 (0.5 = chance)</dd>
+              <dt>Direction</dt><dd>Higher is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> For binary classification, interpret AUC as a ranking score across thresholds. For Iris, TabCompass compares each species with the other two and averages the three AUCs with equal weight.</p>
+            <p><strong>When it misleads.</strong> Because it ignores calibration: probabilities can be badly scaled and still rank well. It is also unstable when positives are very rare, and a high AUC says nothing about performance at the single threshold you will deploy.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="log-loss">
+        <div class="metric-head">
+          
+          <h3>Log loss</h3>
+          <p>Average negative log probability assigned to the true class.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">LogLoss = &minus;(1/m) &Sigma;<sub>i</sub> log p<sub>i</sub>(y<sub>i</sub>)</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more (unbounded)</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As the main score when calibrated probabilities matter. It is a proper scoring rule, so it rewards honest probabilities rather than confident guesses.</p>
+            <p><strong>When it misleads.</strong> Because confident mistakes dominate: one row predicted at 0.001 for its true class can outweigh hundreds of good rows. Only compare log loss across models evaluated on the same classes and the same rows.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="brier">
+        <div class="metric-head">
+          
+          <h3>Brier score</h3>
+          <p>Mean squared distance between predicted probabilities and the outcome.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">Brier = (1/m) &Sigma;<sub>i</sub> &Sigma;<sub>k</sub> (p<sub>ik</sub> &minus; y<sub>ik</sub>)&sup2;</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 2 in TabCompass for binary targets</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As a probability score that is easier to interpret than log loss: it is the mean squared error of the forecast. It rewards calibration and sharpness together.</p>
+            <p><strong>When it misleads.</strong> If you assume the 0&ndash;1 convention. TabCompass sums over both probability columns, so a binary Brier score runs from 0 to 2. Compare values produced by the same definition.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="rmse">
+        <div class="metric-head">
+          
+          <h3>RMSE</h3>
+          <p>Square root of the mean squared error, in the units of the target.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">RMSE = &radic;( (1/m) &Sigma;<sub>i</sub> (y<sub>i</sub> &minus; ŷ<sub>i</sub>)&sup2; )</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> When large errors are especially costly, and when you want a score in the same units as the target (&ldquo;off by about 4.1 units&rdquo;).</p>
+            <p><strong>When it misleads.</strong> Because squaring lets a few rows dominate the score. Compare RMSE only on the same target and the same test rows, and look at the error boxplot to see whether a handful of rows drives it.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="mae">
+        <div class="metric-head">
+          
+          <h3>MAE</h3>
+          <p>Average absolute error, in the units of the target.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">MAE = (1/m) &Sigma;<sub>i</sub> |y<sub>i</sub> &minus; ŷ<sub>i</sub>|</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As the most explainable regression score: the typical size of a miss, without squaring. It is less sensitive to a few extreme rows than RMSE.</p>
+            <p><strong>When it misleads.</strong> Because it treats many small errors and a few large ones as similar if the total is the same. If the tails matter, pair it with RMSE or a quantile loss.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="pearson-r2">
+        <div class="metric-head">
+          
+          <h3>Pearson r&sup2;</h3>
+          <p>Squared Pearson correlation between observed and predicted values, summarized across splits.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">Pearson r&sup2; = ( corr(y, &ycirc;) )&sup2;, averaged across splits</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1</dd>
+              <dt>Direction</dt><dd>Higher is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As the ranking score for regression point predictions. Each split squares the correlation between true and predicted values, then the splits are averaged. Squaring removes the sign. Even a strong negative correlation can yield a high score.</p>
+            <p><strong>When it misleads.</strong> Because reversed or shifted predictions can still score 1, so check MAE or RMSE as well. If either series is constant in a split, the score shows a dash and the model is not ranked on this metric.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="crps">
+        <div class="metric-head">
+          
+          <h3>CRPS</h3>
+          <p>Distance between the predicted distribution and the observed value.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">CRPS(F, y) = &int; (F(z) &minus; 1{y &le; z})&sup2; dz</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more, in target units</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As the headline score for probabilistic regression. Unlike RMSE, it scores the whole predicted distribution: a model is rewarded for being both sharp and calibrated.</p>
+            <p><strong>When it misleads.</strong> Because TabCompass approximates it from 199 predicted quantiles, so very fine distributional detail is smoothed. Compare runs produced the same way, and read the quantile losses to see which tail is worse.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="pinball-mean">
+        <div class="metric-head">
+          
+          <h3>Mean pinball loss</h3>
+          <p>Average quantile loss over the predicted quantile grid.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">&rho;<sub>&tau;</sub>(y, q) = (y &minus; q)&tau; if y &ge; q, else (q &minus; y)(1 &minus; &tau;)</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more, in target units</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As a single summary of how well the predicted quantiles match the data across the whole distribution. It is the natural companion to CRPS.</p>
+            <p><strong>When it misleads.</strong> Because it is an average over the grid: a model can do well on most quantiles and badly on the one you care about. The loss is also asymmetric by design, so it is not the same as an absolute error.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="pinball-quantiles">
+        <div class="metric-head">
+          
+          <h3>P10 / P50 / P90 pinball loss</h3>
+          <p>Quantile loss at the lower tail, the median, and the upper tail.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">&rho;<sub>0.1</sub>,  &rho;<sub>0.5</sub>,  &rho;<sub>0.9</sub></p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more, in target units</dd>
+              <dt>Direction</dt><dd>Lower is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> The three values as a set. P50 is half the median absolute error. P10 penalizes over-prediction more heavily, and P90 penalizes under-prediction, so together they show which tail is failing.</p>
+            <p><strong>When it misleads.</strong> If you read only P50: the median can be excellent while both tails are wrong. A good P10 score alone cannot establish calibration. Check the quantile calibration error too.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="quantile-calibration">
+        <div class="metric-head">
+          
+          <h3>Quantile calibration error</h3>
+          <p>How far empirical coverage is from the nominal quantile level.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">QCE = (1/|T|) &Sigma;<sub>&tau;</sub> |coverage(&tau;) &minus; &tau;|</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more</dd>
+              <dt>Direction</dt><dd>Lower is better; 0 is perfect</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As a test-set property: for each predicted quantile, the share of observations at or below it should match the nominal level. It answers &ldquo;are the quantiles honest?&rdquo; separately from &ldquo;are they sharp?&rdquo;</p>
+            <p><strong>When it misleads.</strong> With discrete targets, where exact coverage may be impossible, and with ties, which TabCompass counts as covered. A single averaged number also hides which quantiles are off; inspect the curve.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="confusion-matrix">
+        <div class="metric-head">
+          
+          <h3>Confusion matrix</h3>
+          <p>Counts of observed classes against predicted classes.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">C<sub>jk</sub> = # rows with observed class j and predicted class k</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>Counts; rows sum to class totals</dd>
+              <dt>Direction</dt><dd>Diagonal cells are correct predictions</dd>
+            </dl>
+            <p><strong>How to read it.</strong> The matrix row by row: rows are observed classes, columns are predicted classes, and shading follows each cell&rsquo;s share of its row. Off-diagonal cells name the specific mistakes.</p>
+            <p><strong>When it misleads.</strong> If you compare raw counts across test sets of different sizes, or forget class prevalence. Read row-normalized shares when classes are uneven.</p>
+            
+            <figure class="shot"><a href="assets/img/confusion-matrix.png" data-zoom title="Enlarge screenshot"><img src="assets/img/confusion-matrix.png" width="2682" height="933" alt="Confusion matrix with a perfect diagonal for the Iris test set" loading="lazy"></a><figcaption>Iris: 13 correct predictions in every class, no off-diagonal counts.</figcaption></figure>
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="calibration-plot">
+        <div class="metric-head">
+          
+          <h3>Calibration plot</h3>
+          <p>Predicted probability against observed frequency.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">bin rows by predicted probability; plot mean prediction vs observed rate</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>Probabilities 0 to 1</dd>
+              <dt>Direction</dt><dd>Points on the diagonal are calibrated</dd>
+            </dl>
+            <p><strong>How to read it.</strong> By looking at the distance from the diagonal: below it the model is overconfident, above it underconfident. It shows whether a probability of 0.8 really corresponds to 80% of cases.</p>
+            <p><strong>When it misleads.</strong> When bins contain few rows: the points become noisy and the curve can look fine on average while being wrong in the tails. Check bin counts before drawing conclusions.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="observed-predicted">
+        <div class="metric-head">
+          
+          <h3>Observed vs predicted</h3>
+          <p>Scatter of test outcomes against model predictions.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">plot ( ŷ<sub>i</sub> , y<sub>i</sub> ) for every test row</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>Target scale</dd>
+              <dt>Direction</dt><dd>Closer to the diagonal is better</dd>
+            </dl>
+            <p><strong>How to read it.</strong> The shape, not just the spread: curvature means systematic bias, a fan shape means the error variance changes with the target, and points far from the diagonal are the rows to inspect.</p>
+            <p><strong>When it misleads.</strong> Because a tight central cloud can hide a failing region with few rows. Pair it with the loss boxplot and the per-row table.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="loss-boxplot">
+        <div class="metric-head">
+          
+          <h3>Loss / error boxplot</h3>
+          <p>Distribution of per-row loss for each compared model.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">IQR = Q3 − Q1 · [Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>Units of the selected loss</dd>
+              <dt>Direction</dt><dd>Lower loss is better. A shorter box indicates less spread in the middle half.</dd>
+            </dl>
+            <p><strong>How to read it.</strong> Medians and tails together. Two models can have the same mean loss while one fails badly on a small set of rows; the boxplot makes that visible.</p>
+            <p><strong>When it misleads.</strong> Because a boxplot hides sample size and multimodality. Use it to find the tail, then open the row-level results to see which rows are there.</p>
+            <p>The box spans the 25th to 75th percentiles. Its line marks the median. Whiskers end at the most extreme values inside the bounds above. Points beyond are outliers. <a href="examples.html#boxplot">Airfoil example</a></p>
+            <figure class="shot"><a href="assets/img/diagnostic-boxplot.png" data-zoom title="Enlarge screenshot"><img src="assets/img/diagnostic-boxplot.png" width="2682" height="1026" alt="Boxplot of per-row loss for compared models" loading="lazy"></a><figcaption>Per-row loss for the compared models, with the tails visible.</figcaption></figure>
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="tabcuq" id="pointwise-coverage">
+        <div class="metric-head">
+          
+          <h3>Pointwise coverage</h3>
+          <p>At a fixed input x, the fraction of simulation runs whose interval covers the true conditional mean.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">coverage(x) = (1/R) &Sigma;<sub>r</sub> 1{ L<sub>r</sub>(x) &le; &mu;(x) &le; U<sub>r</sub>(x) }</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1</dd>
+              <dt>Direction</dt><dd>Close to the nominal level (e.g. 0.95)</dd>
+            </dl>
+            <p><strong>How to read it.</strong> The TabCUQ simulation supplies the true mean at each x. If 94 of 100 intervals cover it, estimated coverage at this x is 94%.</p>
+            <p><strong>When it misleads.</strong> If it is confused with prediction coverage: the target is the true mean &mu;(x), not a new observation y. It is also pointwise, so 95% at each x does not mean the whole curve is covered 95% of the time.</p>
+            
+            <figure class="shot"><a href="assets/img/cuq-plot.png" data-zoom title="Enlarge screenshot"><img src="assets/img/cuq-plot.png" width="2676" height="2094" alt="Estimated conditional mean with shaded pointwise interval" loading="lazy"></a><figcaption>The shaded band is a 95% pointwise interval around the estimated conditional mean.</figcaption></figure>
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="tabcuq" id="grid-coverage">
+        <div class="metric-head">
+          
+          <h3>Grid-average pointwise coverage</h3>
+          <p>Average of pointwise coverage over the evaluation grid.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">(1/G) &Sigma;<sub>g</sub> coverage(x<sub>g</sub>)</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 to 1</dd>
+              <dt>Direction</dt><dd>Close to the nominal level</dd>
+            </dl>
+            <p><strong>How to read it.</strong> As a one-number summary for comparing models and context sizes. It is the value shown in each cell of the coverage table.</p>
+            <p><strong>When it misleads.</strong> Because an average of 95% can hide regions where the interval misses badly. Always inspect the curve behind the number before reporting it.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="tabcuq" id="interval-width">
+        <div class="metric-head">
+          
+          <h3>Mean interval width</h3>
+          <p>Average width of the confidence interval across the grid.</p>
+        </div>
+        <details>
+          <summary>Definition, formula and cautions</summary>
+          <div class="metric-body">
+            <p class="formula">width = mean( U(x<sub>g</sub>) &minus; L(x<sub>g</sub>) )</p>
+            <dl class="meta">
+              <dt>Range</dt><dd>0 or more, in target units</dd>
+              <dt>Direction</dt><dd>Lower is sharper</dd>
+            </dl>
+            <p><strong>How to read it.</strong> Next to coverage, never alone. The useful statement is &ldquo;at 95% coverage, this model gives the narrower interval&rdquo;.</p>
+            <p><strong>When it misleads.</strong> Because a narrow interval that misses the truth is not an achievement. More context rows usually sharpen the interval, but the coverage table is what tells you whether that held.</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="note" style="margin-top:34px">
+      <span class="note-title">A note on comparability</span>
+      Scores are computed on the held-out test rows of one recorded split. Two numbers are comparable only when they come from the same data, the same target definition, and the same metric definition. When in doubt, re-run both models in one comparison.
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. Nothing is uploaded; results stay on your machine.</p>
+        </div>
+        <div class="footer-col">
+          <h4>User Guide</h4>
+<a href="download.html">Install and launch</a><a href="guide.html">First evaluation</a><a href="workbench.html#validate">Read the results</a><a href="workbench.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+<a href="examples.html">Examples</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="download.html">Python & R downloads</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Internal evaluation only</span></div>
+    </div>
+  </footer>
+  <dialog id="screenshot" aria-label="Enlarged screenshot"><div class="zoom-bar"><button type="button" data-size>Original size</button><button type="button" data-close>Close ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
+</body>
+</html>
