@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TabCompass 全部指标的定义、公式与注意事项：准确率、F1、AUC、对数损失、RMSE、CRPS、pinball 损失、覆盖率等。">
+  <meta name="theme-color" content="#142d35">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <title>指标说明 — TabCompass</title>
+  <link rel="alternate" hreflang="en" href="../metrics.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html" aria-current="page">指标</a><a href="examples.html">案例</a><a href="download.html">下载</a><a href="about.html">关于</a></nav>
+      <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../metrics.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
+    </div>
+  </header>
+  <main id="main">
+
+<section class="page-head wide-heading">
+  <div class="shell">
+
+    <h1>读懂评测指标</h1>
+    <p class="lede">按任务筛选或搜索名称。展开每个条目，可查看公式、分数含义和容易误解的地方。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="note" style="margin-bottom:26px">
+      <span class="note-title">主指标与排名依据</span>
+      运行前选的<b>主指标</b>决定初始排序。在结果页切换<b>排名依据</b>，表格和顶部的第一名会随之更新。工作台沿用同一批预测，原始主指标保留不变。
+    </div>
+    <div class="metric-route"><strong>先判断你要比较什么</strong><p>分类可看类别是否正确，也可看概率是否可靠。回归中，点预测看 RMSE、MAE，分布预测看 CRPS 或分位数损失。</p><a href="workbench.html#outputs">在工作台找到 AUC 与概率</a> · <a href="examples.html#boxplot">看懂误差箱线图</a></div>
+    <div class="searchline"><input type="search" data-search placeholder="搜索指标，例如 AUC、箱线图" aria-label="搜索指标"><span aria-live="polite" data-count></span></div>
+    <div class="filters" data-filters role="group" aria-label="筛选指标">
+      <button type="button" data-filter="all" aria-pressed="true">全部指标</button>
+      <button type="button" data-filter="classification" aria-pressed="false">分类</button>
+      <button type="button" data-filter="regression" aria-pressed="false">回归</button>
+      <button type="button" data-filter="diagnostics" aria-pressed="false">诊断</button>
+      <button type="button" data-filter="tabcuq" aria-pressed="false">TabCUQ</button>
+    </div>
+
+    <p data-empty hidden>没有匹配项，请选择全部指标或清空搜索。</p><div class="metric-grid">
+
+
+      <article class="metric" data-metric data-group="classification" id="accuracy">
+        <div class="metric-head">
+          
+          <h3>准确率（Accuracy）</h3>
+          <p>测试集中被正确分类的行所占的比例。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">Accuracy = (1/m) &Sigma;<sub>i</sub> 1(ŷ<sub>i</sub> = y<sub>i</sub>)</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1</dd>
+              <dt>方向</dt><dd>越高越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>类别均衡、各类错误代价相同时，这是最直观的分数，也是分类任务的默认主指标。</p>
+            <p><strong>注意事项　</strong>当某一类很稀少时。一个总是预测多数类的模型也能显得很准，却永远找不到你关心的类别。先看平衡准确率和混淆矩阵。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="balanced-accuracy">
+        <div class="metric-head">
+          
+          <h3>平衡准确率</h3>
+          <p>各类召回率的平均，每个类别权重相同。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">BA = (1/K) &Sigma;<sub>k</sub> TP<sub>k</sub> / (TP<sub>k</sub> + FN<sub>k</sub>)</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1</dd>
+              <dt>方向</dt><dd>越高越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为类别频率不均时的分类主指标。二分类均衡时它等于准确率；两者之差可以快速反映「样本多」给模型帮了多少忙。</p>
+            <p><strong>注意事项　</strong>当某些类别只有很少的样本：它们的召回率噪声大，可能主导平均值。应同时报告各类别的召回率。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="macro-f1">
+        <div class="metric-head">
+          
+          <h3>宏 F1（Macro F1）</h3>
+          <p>各类 F1 的算术平均，每个类别同等重要。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">F1<sub>k</sub> = 2 P<sub>k</sub> R<sub>k</sub> / (P<sub>k</sub> + R<sub>k</sub>);  Macro-F1 = (1/K) &Sigma;<sub>k</sub> F1<sub>k</sub></p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1</dd>
+              <dt>方向</dt><dd>越高越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>当一个兼顾精确率与召回率的数字更适合多分类、且各类样本量不均时。它不按类加权，稀有的类别和常见的类别一样重要。</p>
+            <p><strong>注意事项　</strong>当你其实在意整体体量时：宏 F1 刻意忽略类别规模。它也不是概率分数，不要和 log loss 或 Brier 直接比较。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="roc-auc">
+        <div class="metric-head">
+          
+          <h3>ROC AUC</h3>
+          <p>随机抽一对正负样本，正样本得分更高记一分，同分记半分，取平均。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">AUC = P(s<sub>+</sub> &gt; s<sub>−</sub>) + ½ P(s<sub>+</sub> = s<sub>−</sub>)</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1（0.5 相当于随机）</dd>
+              <dt>方向</dt><dd>越高越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>二分类时，用 AUC 比较不同阈值下的排序能力。鸢尾花有三类，工作台依次把每一类与其余两类比较，再把三个 AUC 等权平均。</p>
+            <p><strong>注意事项　</strong>因为它忽略校准：概率尺度很差但排序很好，AUC 依然很高。正样本极少时也不稳定；高 AUC 不代表你在最终部署阈值上的表现。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="log-loss">
+        <div class="metric-head">
+          
+          <h3>对数损失（Log loss）</h3>
+          <p>真实类别被分配概率的负对数平均。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">LogLoss = &minus;(1/m) &Sigma;<sub>i</sub> log p<sub>i</sub>(y<sub>i</sub>)</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上（无上界）</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>当校准的概率本身很重要时，作为主指标。它属于 proper scoring rule，奖励诚实的概率，而不是自信的猜测。</p>
+            <p><strong>注意事项　</strong>自信的错误会主导分数：一行真实类别概率 0.001 足以抵消几百行好预测。只能在同一组类别、同一批测试行上比较 log loss。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="classification" id="brier">
+        <div class="metric-head">
+          
+          <h3>Brier 分数</h3>
+          <p>预测概率与真实标签之间平方距离的平均。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">Brier = (1/m) &Sigma;<sub>i</sub> &Sigma;<sub>k</sub> (p<sub>ik</sub> &minus; y<sub>ik</sub>)&sup2;</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>TabCompass 中二分类为 0 到 2</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为比 log loss 更易解释的概率分数：它就是预测的均方误差。它同时奖励校准与锐度。</p>
+            <p><strong>注意事项　</strong>如果你按 0&ndash;1 的惯例理解。TabCompass 对两列概率求和，二分类的 Brier 范围为 0 到 2。只与同一定义产生的数值比较。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="rmse">
+        <div class="metric-head">
+          
+          <h3>RMSE</h3>
+          <p>均方误差的平方根，单位与目标变量一致。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">RMSE = &radic;( (1/m) &Sigma;<sub>i</sub> (y<sub>i</sub> &minus; ŷ<sub>i</sub>)&sup2; )</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>当大误差代价特别高时，也当你希望分数能直接读成目标单位时（「平均偏差约 4.1 个单位」）。</p>
+            <p><strong>注意事项　</strong>平方会让少数几行主导分数。只在同一个目标、同一批测试行上比较 RMSE，并用误差箱线图检查是否由个别行造成。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="mae">
+        <div class="metric-head">
+          
+          <h3>MAE</h3>
+          <p>平均绝对误差，单位与目标变量一致。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">MAE = (1/m) &Sigma;<sub>i</sub> |y<sub>i</sub> &minus; ŷ<sub>i</sub>|</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为最容易解释的回归分数：一次典型偏差有多大，不做平方。它比 RMSE 更不容易被少数极端行带偏。</p>
+            <p><strong>注意事项　</strong>当总误差相同时，它无法区分「很多小误差」和「少数大误差」。如果尾部重要，请配合 RMSE 或分位数损失一起看。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="pearson-r2">
+        <div class="metric-head">
+          
+          <h3>Pearson r&sup2;</h3>
+          <p>真实值与预测值之间 Pearson 相关系数的平方，并在各轮次间汇总。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">Pearson r&sup2; = ( corr(y, &ycirc;) )&sup2;，多轮次先平方再平均</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1</dd>
+              <dt>方向</dt><dd>越高越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为回归点预测的排名分数：每个测试轮计算真实值与预测值相关系数的平方，再跨轮平均。相关系数平方会丢失正负方向，强负相关也能得高分。</p>
+            <p><strong>注意事项　</strong>方向相反或相差一个常数也可能得 1，所以请配合 MAE 或 RMSE 一起看。某轮真实值或预测值恒定时，该项显示「，」，该模型不参与此指标排名。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="crps">
+        <div class="metric-head">
+          
+          <h3>CRPS</h3>
+          <p>预测分布与观测值之间的距离。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">CRPS(F, y) = &int; (F(z) &minus; 1{y &le; z})&sup2; dz</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上，与目标同单位</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为概率回归的首要分数。与 RMSE 不同，它评价整个预测分布：模型必须既锐利又校准才能得分。</p>
+            <p><strong>注意事项　</strong>因为 TabCompass 用 199 个预测分位数近似计算，极细的分布细节会被平滑。只与同样方式产生的运行比较，并查看分位数损失判断哪条尾部更差。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="pinball-mean">
+        <div class="metric-head">
+          
+          <h3>平均 pinball 损失</h3>
+          <p>在预测分位数网格上的平均分位数损失。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">&rho;<sub>&tau;</sub>(y, q) = (y &minus; q)&tau; 若 y &ge; q，否则 (q &minus; y)(1 &minus; &tau;)</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上，与目标同单位</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为「预测分位数与数据整体匹配程度」的单一汇总，是 CRPS 的自然搭档。</p>
+            <p><strong>注意事项　</strong>因为它是网格上的平均：模型可能在你关心的那个分位数上表现很差，平均值却不错。损失本身是非对称的，也不等同于绝对误差。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="pinball-quantiles">
+        <div class="metric-head">
+          
+          <h3>P10 / P50 / P90 pinball 损失</h3>
+          <p>下尾、中位数与上尾三个分位数上的损失。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">&rho;<sub>0.1</sub>,  &rho;<sub>0.5</sub>,  &rho;<sub>0.9</sub></p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上，与目标同单位</dd>
+              <dt>方向</dt><dd>越低越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>把三个值当作一组来读。P50 等于中位绝对误差的一半；P10 更重地惩罚高估，P90 更重地惩罚低估，两者合起来说明哪条尾部在失败。</p>
+            <p><strong>注意事项　</strong>只看 P50 时：中位数可以很好，而两条尾部都错。P10 好也不代表 10% 分位数已经校准，那要看分位数校准误差。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="regression" id="quantile-calibration">
+        <div class="metric-head">
+          
+          <h3>分位数校准误差</h3>
+          <p>经验覆盖率与名义分位数水平之间的偏离。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">QCE = (1/|T|) &Sigma;<sub>&tau;</sub> |coverage(&tau;) &minus; &tau;|</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上</dd>
+              <dt>方向</dt><dd>越低越好；0 为完美</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为测试集的一个属性：每个预测分位数下方应有相应比例的观测值。它回答「分位数是否诚实」，与「是否锐利」是两个问题。</p>
+            <p><strong>注意事项　</strong>在离散目标上，精确覆盖可能无法实现；并列值会被计为覆盖。单一平均值也会掩盖具体哪些分位数偏离，需要看曲线。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="confusion-matrix">
+        <div class="metric-head">
+          
+          <h3>混淆矩阵</h3>
+          <p>真实类别与预测类别的计数交叉表。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">C<sub>jk</sub> = 真实类别为 j、预测类别为 k 的行数</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>计数；每行合计为该类样本数</dd>
+              <dt>方向</dt><dd>对角线单元格是正确预测</dd>
+            </dl>
+            <p><strong>怎么读　</strong>逐行读：行是真实类别，列是预测类别，颜色深浅对应该单元格在其所在行的占比。非对角线单元格就是具体的错误。</p>
+            <p><strong>注意事项　</strong>当你直接比较规模不同测试集的原始计数，或忘记类别流行度时。类别不均时应看行归一化后的占比。</p>
+            
+            <figure class="shot"><a href="../assets/img/zh/confusion-matrix.png" data-zoom title="放大查看图片"><img src="../assets/img/zh/confusion-matrix.png" width="2682" height="933" alt="Iris 测试集混淆矩阵，对角线全部正确" loading="lazy"></a><figcaption>Iris：每个类别各有 13 个正确预测，非对角线为 0。</figcaption></figure>
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="calibration-plot">
+        <div class="metric-head">
+          
+          <h3>校准图</h3>
+          <p>预测概率与观测频率的对照。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">按预测概率分箱，画平均预测概率与观测频率</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>概率 0 到 1</dd>
+              <dt>方向</dt><dd>点落在对角线上表示校准良好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>看它与对角线的距离：在对角线下方表示高估自信（overconfident），上方表示低估自信。它回答「预测为 0.8 的样本，是否真的有 80% 为正」。</p>
+            <p><strong>注意事项　</strong>当每个分箱里的样本很少时：点会变得很噪，整体曲线看起来正常，尾部却可能已经错了。先看每个箱的样本数。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="observed-predicted">
+        <div class="metric-head">
+          
+          <h3>真实值&ndash;预测值图</h3>
+          <p>测试结果与模型预测的散点图。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">对每条测试行画 ( ŷ<sub>i</sub> , y<sub>i</sub> )</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>目标变量尺度</dd>
+              <dt>方向</dt><dd>越靠近对角线越好</dd>
+            </dl>
+            <p><strong>怎么读　</strong>看形状而不只看分散程度：弯曲表示系统性偏差，扇形表示误差方差随目标值变化，远离对角线的点就是需要检查的行。</p>
+            <p><strong>注意事项　</strong>因为一个紧密的中心云可能掩盖样本很少的失败区域。应配合损失箱线图和逐行结果一起看。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="diagnostics" id="loss-boxplot">
+        <div class="metric-head">
+          
+          <h3>损失 / 误差箱线图</h3>
+          <p>每个模型逐行损失的分布。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">IQR = Q3 − Q1 · [Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>由所选损失函数决定</dd>
+              <dt>方向</dt><dd>损失越低越好，箱体越短表示中间一半的误差越集中</dd>
+            </dl>
+            <p><strong>怎么读　</strong>同时看中位数和尾部。平均损失接近时，检查是否有个别样本误差特别大。箱体很短的模型也可能一直偏离真实值。</p>
+            <p><strong>注意事项　</strong>因为箱线图掩盖了样本量和多峰性。用它找到尾部，再打开逐行结果看具体是哪些行。</p>
+            <p>箱体从第 25 到第 75 百分位数，箱内线为中位数。须延伸至上述范围内的最远观测，范围外的点为离群值。 <a href="examples.html#boxplot">风洞示例</a></p>
+            <figure class="shot"><a href="../assets/img/zh/diagnostic-boxplot.png" data-zoom title="放大查看图片"><img src="../assets/img/zh/diagnostic-boxplot.png" width="2682" height="1026" alt="各模型逐行损失的箱线图" loading="lazy"></a><figcaption>各模型的逐行损失，尾部清晰可见。</figcaption></figure>
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="tabcuq" id="pointwise-coverage">
+        <div class="metric-head">
+          
+          <h3>逐点覆盖率</h3>
+          <p>在固定输入 x 处，多次重复模拟中区间包含真实条件均值的次数占比。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">coverage(x) = (1/R) &Sigma;<sub>r</sub> 1{ L<sub>r</sub>(x) &le; &mu;(x) &le; U<sub>r</sub>(x) }</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1</dd>
+              <dt>方向</dt><dd>接近名义水平（如 0.95）</dd>
+            </dl>
+            <p><strong>怎么读　</strong>TabCUQ 模拟时知道每个 x 的真实条件均值。例如，固定 x 后重复 100 次，若有 94 个区间包含该均值，这一点的经验覆盖率就是 94%。</p>
+            <p><strong>注意事项　</strong>如果与「预测覆盖率」混淆：这里的目标是真实均值 &mu;(x)，而不是一个新观测 y。它还是逐点的：每个 x 都 95%，不等于整条曲线有 95% 的同时覆盖。</p>
+            
+            <figure class="shot"><a href="../assets/img/zh/cuq-plot.png" data-zoom title="放大查看图片"><img src="../assets/img/zh/cuq-plot.png" width="2676" height="2034" alt="条件均值估计曲线与 95% 逐点区间阴影" loading="lazy"></a><figcaption>阴影带是估计条件均值周围的 95% 逐点区间。</figcaption></figure>
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="tabcuq" id="grid-coverage">
+        <div class="metric-head">
+          
+          <h3>网格平均逐点覆盖率</h3>
+          <p>评估网格上逐点覆盖率的平均值。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">(1/G) &Sigma;<sub>g</sub> coverage(x<sub>g</sub>)</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 到 1</dd>
+              <dt>方向</dt><dd>接近名义水平</dd>
+            </dl>
+            <p><strong>怎么读　</strong>作为一个数快速比较模型和上下文样本量。覆盖率表中每个单元格显示的就是它。</p>
+            <p><strong>注意事项　</strong>因为平均 95% 可能掩盖区间严重漏掉的区域。报告之前一定要看数字背后的曲线。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+
+      <article class="metric" data-metric data-group="tabcuq" id="interval-width">
+        <div class="metric-head">
+          
+          <h3>平均区间宽度</h3>
+          <p>置信区间在网格上的平均宽度。</p>
+        </div>
+        <details>
+          <summary>定义、公式与注意事项</summary>
+          <div class="metric-body">
+            <p class="formula">width = mean( U(x<sub>g</sub>) &minus; L(x<sub>g</sub>) )</p>
+            <dl class="meta">
+              <dt>取值范围</dt><dd>0 或以上，与目标同单位</dd>
+              <dt>方向</dt><dd>越窄越锐利</dd>
+            </dl>
+            <p><strong>怎么读　</strong>和覆盖率一起报告，绝不单独看。有意义的说法是：「在 95% 覆盖率下，这个模型的区间更窄」。</p>
+            <p><strong>注意事项　</strong>因为一个很窄、却漏掉真实均值的区间并不是成绩。更多上下文行通常会让区间更窄，但要靠覆盖率表确认这次是否真的成立。</p>
+            
+            
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="note" style="margin-top:34px">
+      <span class="note-title">关于可比性</span>
+      所有分数都来自同一次记录划分中的留出测试行。只有当数据、目标定义和指标定义都相同时，两个数字才可以直接比较。拿不准时，把两个模型放进同一次比较里重跑。
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+        </div>
+        <div class="footer-col">
+          <h4>用户指南</h4>
+<a href="download.html">安装与启动</a><a href="guide.html">第一次评估</a><a href="workbench.html#validate">阅读结果</a><a href="workbench.html#troubleshooting">故障排查</a>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+    </div>
+  </footer>
+  <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
+</body>
+</html>

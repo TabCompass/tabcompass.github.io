@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="下载 TabCompass Python 版或 R 版，覆盖 Windows、macOS 与 Linux。解压后按对应系统的说明启动。">
+  <meta name="theme-color" content="#142d35">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <title>下载 — TabCompass 1.0.0</title>
+  <link rel="alternate" hreflang="en" href="../download.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html">案例</a><a href="download.html" aria-current="page">下载</a><a href="about.html">关于</a></nav>
+      <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../download.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
+    </div>
+  </header>
+  <main id="main">
+
+<section class="page-head wide-heading">
+  <div class="shell">
+    <p class="eyebrow">下载</p>
+    <h1>下载 TabCompass 1.0.0</h1>
+    <p class="lede">选择系统与接口后下载 ZIP。完整解压并按下方提示启动。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:30px">
+  <div class="shell">
+    <div class="dl-picker" data-dl-picker data-dir="../downloads/">
+      <div class="note access-note"><b>仅供已获授权的内部成员试用。</b> 请阅读包内的 packages/LICENSE 和授权说明，请勿公开转发安装包。</div>
+      <div class="dl-fields">
+        <div class="dl-field">
+          <span class="dl-label" id="dl-os-label">系统</span>
+          <div class="tabs" role="group" aria-labelledby="dl-os-label">
+            <button type="button" data-dl-os="windows" aria-pressed="true">Windows</button>
+            <button type="button" data-dl-os="macos" aria-pressed="false">macOS</button>
+            <button type="button" data-dl-os="linux" aria-pressed="false">Linux</button>
+          </div>
+        </div>
+        <div class="dl-field">
+          <span class="dl-label" id="dl-iface-label">接口</span>
+          <div class="tabs" role="group" aria-labelledby="dl-iface-label">
+            <button type="button" data-dl-iface="py" aria-pressed="true">Python</button>
+            <button type="button" data-dl-iface="r" aria-pressed="false">R</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-card dl-pick">
+        <div>
+          <code class="dl-file" data-dl-name>TabCompass-1.0.0-py-windows.zip</code>
+          <span class="dl-meta" data-dl-size>约 2.0 MB</span>
+        </div>
+        <a class="btn btn-primary" data-dl-link href="../downloads/TabCompass-1.0.0-py-windows.zip" download>
+          <span data-dl-label>下载 Python · Windows</span>
+          <span class="arrow" aria-hidden="true">&darr;</span>
+        </a>
+        <p class="dl-launch" data-dl-launch aria-live="polite">解压后双击 <code>Start Windows.cmd</code>。</p>
+      </div>
+    </div>
+
+    <ul class="dl-reqs">
+      <li>64 位 Windows、macOS 或 Linux</li>
+      <li>Python 3.10&ndash;3.13（推荐 3.12）· R 接口需 R 4.1+</li>
+      <li>首次运行后约 1&nbsp;GB · 首次启动、增加依赖或下载模型时可能需要联网 · 不包含模型权重</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="shell">
+    <div class="dl-faq">
+      <p class="help-links"><a href="guide.html">第一次评估</a> · <a href="workbench.html#import">获取或导入模型</a> · <a href="workbench.html#troubleshooting">故障排查</a></p>
+      <details>
+        <summary>首次启动</summary>
+        <p>启动文件要和解压后的整个文件夹放在一起，不要单独移动。首次启动会准备独立依赖环境，可能需要几分钟，且需要联网。找不到可用 Python 或 R 时，启动器会先询问再下载专用解释器。包内不含预训练模型权重。</p>
+      </details>
+      <details>
+        <summary>包含与不包含</summary>
+        <p><b>包含：</b>应用本体、经典基线、TabCUQ 引擎、内置示例与说明文档。<b>不包含：</b>Python、R 与预训练模型权重。10 个预训练版本可在应用内自动下载；12 个需要已授权的本地文件。应用会显示每个模型是否就绪。</p>
+      </details>
+      <details>
+        <summary>想用命令行？</summary>
+        <p>也可以。完整命令行流程、R 安装步骤和平台注意事项见 <a href="../downloads/INSTALL-CLI.md">INSTALL-CLI.md</a>。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+        </div>
+        <div class="footer-col">
+          <h4>用户指南</h4>
+<a href="download.html">安装与启动</a><a href="guide.html">第一次评估</a><a href="workbench.html#validate">阅读结果</a><a href="workbench.html#troubleshooting">故障排查</a>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+    </div>
+  </footer>
+  <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
+</body>
+</html>

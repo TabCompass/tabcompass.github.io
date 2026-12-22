@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Infer² Lab，TabCompass 背后的研究团队。">
+  <meta name="theme-color" content="#142d35">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <title>关于 — TabCompass</title>
+  <link rel="alternate" hreflang="en" href="../about.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html">案例</a><a href="download.html">下载</a><a href="about.html" aria-current="page">关于</a></nav>
+      <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../about.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
+    </div>
+  </header>
+  <main id="main">
+
+<section class="page-head wide-heading about-heading">
+  <div class="shell">
+    <p class="eyebrow">关于团队</p>
+    <h1><a href="https://zijguo.github.io/"><img class="lab-title" src="../assets/img/infer-lab.svg" width="1422" height="307" alt="Infer² Lab"></a></h1>
+    <p class="lede">我们结合统计推断、机器学习与因果推理，研究如何让面向结构化数据的人工智能更可信。TabCompass 是课题组把这些想法落到实处的工具。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell about-hero">
+    <div>
+      <p class="eyebrow">我们研究什么</p>
+      <h2>以统计学为基础，研究可信 AI。</h2>
+      <p style="margin-top:14px;color:var(--muted)">我们关心模型的结果在什么条件下可信，如何量化不确定性，以及结论在什么情况下可以推广到新的数据。从比较结果的记录方式，到 TabCUQ 报告的覆盖率和区间宽度，这些问题贯穿 TabCompass 的每一部分。</p>
+      <p style="margin-top:12px"><a href="https://zijguo.github.io/lab/">课题组成员主页 <span aria-hidden="true">&nearr;</span></a></p>
+    </div>
+    <aside class="advisor">
+      <p class="eyebrow">课题组负责人</p>
+      <h2>郭子剑</h2>
+      <p class="aff">浙江大学求是讲席教授<br>浙江大学数据科学研究中心</p>
+      <p>研究方向包括可信因果推断、多源数据学习，以及在常规假设难以成立时进行不确定性量化。</p>
+      <p style="margin-top:14px"><a href="https://zijguo.github.io/">Infer² Lab 主页 <span aria-hidden="true">&nearr;</span></a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt" id="research">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow">研究方向</p>
+      <h2>三条线索，同一个问题。</h2>
+      <p>从数据得到的结论，什么时候可信？这种不确定性应该如何报告？</p>
+    </header>
+    <div class="research-grid">
+      <article>
+        <h3>表格基础模型</h3>
+        <p>开发并评估面向结构化数据的通用模型。TabCompass 将表格基础模型与常用基线方法放在同一个任务上比较，考察预测准确性与不确定性。</p>
+      </article>
+      <article>
+        <h3>因果推断与医学 AI</h3>
+        <p>面向医学研究发展统计方法，估计干预在不同人群中的效应，并量化基于观察性数据和多中心数据得到的结论有多少不确定性。</p>
+      </article>
+      <article>
+        <h3>可信 AI 智能体</h3>
+        <p>研究如何让智能体的分析过程可追溯、可核验，以及如何为它们得出的结论建立统计保证。</p>
+      </article>
+    </div>
+    <aside class="research-paper">
+      <div>
+        <p class="eyebrow">相关研究</p>
+        <h3>TabCUQ</h3>
+        <p>研究输入给表格基础模型的带标签样本，如何影响条件均值与处理效应估计的不确定性。TabCUQ 引擎已内置在 TabCompass 中。</p>
+      </div>
+      <a class="btn btn-ghost" href="https://arxiv.org/abs/2610.39558">阅读预印本 <span aria-hidden="true">&nearr;</span></a>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="people">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow">团队成员</p>
+      <h2>认识我们的课题组。</h2>
+      <p>课题组由博士生、硕士生和毕业成员组成，博士生来自浙江大学与罗格斯大学。</p>
+    </header>
+    <div class="people-grid">
+      <article>
+        <h3>博士生</h3>
+        <ul class="member-list">
+          <li>Mengchu Zheng</li><li>Yuebei Shi</li><li>Chao Qin</li><li>Chen Ling</li><li>Jiahang Shao</li>
+          <li>Wenyuan Shu</li><li>Zian Mo</li><li>Yihan Qin</li><li>Xuanze Cai</li><li>Zhenyu Wang</li>
+        </ul>
+      </article>
+      <article>
+        <h3>硕士生</h3>
+        <ul class="member-list"><li>Yunhao Su</li><li>Qi Zhou</li></ul>
+      </article>
+      <article>
+        <h3>毕业成员</h3>
+        <ul class="member-list"><li>Prabrisha Rakshit</li><li>Taehyeon Koo</li></ul>
+      </article>
+    </div>
+    <p style="margin-top:26px;font-size:.88rem;color:var(--muted)">模型许可证可在软件和发布包中查看；随包组件的署名信息见 <a href="../downloads/ATTRIBUTION.md">ATTRIBUTION.md</a>。</p>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+        </div>
+        <div class="footer-col">
+          <h4>用户指南</h4>
+<a href="download.html">安装与启动</a><a href="guide.html">第一次评估</a><a href="workbench.html#validate">阅读结果</a><a href="workbench.html#troubleshooting">故障排查</a>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+    </div>
+  </footer>
+  <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
+</body>
+</html>
