@@ -16,13 +16,13 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html" aria-current="page">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html">案例</a><a href="download.html">下载</a><a href="about.html">关于</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html" aria-current="page">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html">案例</a><a href="download.html">启动指南</a><a href="about.html">关于</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../guide.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
     </div>
   </header>
   <main id="main">
-<section class="page-head wide-heading"><div class="shell"><h1>开始您的第一次评测</h1><p class="lede">用内置的鸢尾花数据比较三种分类方法。评测过程无需编程，也无需额外下载模型权重。</p></div></section>
- <ol class="shell walkthrough"><li id="step-1"><span>1</span><div><h2>选择安装包</h2><p>在下载页选系统，再选 Python 或 R。两种入口使用同一个本地 Python 引擎。解压整个文件夹，保留其中的目录结构。</p><a href="download.html?interface=py">Python <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>　<a href="download.html?interface=r">R <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li><li id="step-2"><span>2</span><div><h2>启动本地工作台</h2><p>Python 版从解压目录启动，R 版先进入 R 子目录。Windows 双击 Start Windows.cmd，macOS 打开 Start macOS.command。Linux 在相应目录执行下方命令。</p><div class="codewrap"><button class="copy" data-copy type="button" data-copied="已复制">复制</button><pre class="code"><code>sh &quot;Start Linux.sh&quot;</code></pre></div><p>保留启动窗口，首次安装依赖需要联网。如果缺少 Python，可按 Y 获取专用 Python 3.12。准备完成后等待本地浏览器页面打开。</p><a href="workbench.html#troubleshooting">打不开怎么办？</a></div></li><li id="step-3"><span>3</span><div><h2>用鸢尾花数据集比较三个模型</h2><p>在“模型评估”页选择“鸢尾花品种”，保留默认目标列 Species，任务类型选“分类”。勾选线性模型（本任务中为逻辑回归）、决策树和 K 近邻。这三种方法不需要下载模型权重。点击“运行评估”。</p><div class="two-details">
+<section class="page-head wide-heading"><div class="shell"><h1>开始您的第一次评测</h1><p class="lede">用内置的鸢尾花数据比较三种分类方法。评测过程无需编程，也无需额外下载模型权重。 <small><a href="examples.html#data-sources">数据来源与许可</a></small></p></div></section>
+ <ol class="shell walkthrough"><li id="step-1"><span>1</span><div><h2>获取试用安装包</h2><p>目前仅限内部试用，请向项目组获取安装包。已有安装包可直接查看启动步骤。</p><a href="download.html#start">查看启动步骤 <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li><li id="step-2"><span>2</span><div><h2>启动本地工作台</h2><p>Python 版从解压目录启动，R 版先进入 R 子目录。Windows 双击 Start Windows.cmd，macOS 打开 Start macOS.command。Linux 在相应目录执行下方命令。</p><div class="codewrap"><button class="copy" data-copy type="button" data-copied="已复制">复制</button><pre class="code"><code>sh &quot;Start Linux.sh&quot;</code></pre></div><p>保留启动窗口，首次安装依赖需要联网。如果缺少 Python，可按 Y 获取专用 Python 3.12。准备完成后等待本地浏览器页面打开。</p><a href="workbench.html#troubleshooting">打不开怎么办？</a></div></li><li id="step-3"><span>3</span><div><h2>用鸢尾花数据集比较三个模型</h2><p>在“模型评估”页选择“鸢尾花品种”，保留默认目标列 Species，任务类型选“分类”。勾选线性模型（本任务中为逻辑回归）、决策树和 K 近邻。这三种方法不需要下载模型权重。点击“运行评估”。</p><div class="two-details">
   <figure class="shot control-detail"><a href="../assets/img/zh/qs-results.png" data-zoom style="aspect-ratio:314/270">
    <img loading="lazy" src="../assets/img/zh/qs-results.png" alt="选择“鸢尾花品种”，任务类型选“分类”，目标列选 Species。" style="width:412.7389%;left:-7.9618%;top:-25.1852%">
    <i aria-hidden="true" style="left:2.8662%;top:26.6667%;width:94.2675%;height:72.5926%"></i></a>
@@ -31,7 +31,7 @@
    <img loading="lazy" src="../assets/img/zh/qs-results.png" alt="确认已勾选三个模型，点击“运行评估”。" style="width:412.7389%;left:-7.9618%;top:-134.4444%">
    <i aria-hidden="true" style="left:2.8662%;top:53.7037%;width:85.6688%;height:20.3704%"></i></a>
    <figcaption>确认已勾选三个模型，点击“运行评估”。</figcaption></figure>
- </div></div></li><li id="step-4"><span>4</span><div><h2>看懂评测结果</h2><p>打开模型比较，先看测试样本量和主指标。在“排名依据”中选择 ROC AUC，比较区分类别的能力。页面会更新当前指标下的第一名，无需重新训练。打开“诊断图”，查看各模型的混淆矩阵。</p><figure class="shot control-detail"><a href="../assets/img/zh/qs-results.png" data-zoom style="aspect-ratio:894/313">
+ </div></div></li><li id="step-4"><span>4</span><div><h2>看懂评测结果</h2><p>打开模型比较，先看测试样本量。分类默认按准确率排名，回归默认按 RMSE 排名。在“排名依据”中选择 ROC AUC，比较区分类别的能力。页面会更新当前指标下的第一名，无需重新训练。打开“诊断图”，查看各模型的混淆矩阵。</p><figure class="shot control-detail"><a href="../assets/img/zh/qs-results.png" data-zoom style="aspect-ratio:894/313">
    <img loading="lazy" src="../assets/img/zh/qs-results.png" alt="点击“排名依据”切换指标。“线性堆叠 · 传统方法”一行显示三个模型的组合结果。" style="width:144.9664%;left:-42.0582%;top:-115.6550%">
    <i aria-hidden="true" style="left:1.4541%;top:13.0990%;width:21.7002%;height:14.0575%"></i></a>
    <figcaption>点击“排名依据”切换指标。“线性堆叠 · 传统方法”一行显示三个模型的组合结果。</figcaption></figure><p>点击截图可查看完整界面。该次测试有 39 朵花，97.436% 表示答对 38 朵，与 100% 只差一朵。一次划分还不足以说明哪种模型更好。</p><a href="metrics.html#roc-auc">如何解读 AUC<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li><li id="step-5"><span>5</span><div><h2>换成自己的表格</h2><p>上传 CSV 或 Excel，指定目标列，排除编号和事后才知道的字段。同一人有多条记录时按人分组，预测未来时按时间留出。完成后在“历史实验”中导出脚本并保留原表。点击“退出”关闭工作台。</p><a href="examples.html">看看划分方式如何改变问题<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></li></ol>
@@ -41,7 +41,7 @@
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。目前仅限内部试用，请向项目组获取安装包。</p>
         </div>
         <div class="footer-col">
           <h4>用户指南</h4>
@@ -49,10 +49,10 @@
         </div>
         <div class="footer-col">
           <h4>项目</h4>
-<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+<a href="examples.html">科学案例</a><a href="examples.html#data-sources">数据来源与许可</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="mailto:nofish@zju.edu.cn">问题反馈</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 软件仅供授权内部试用</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>

@@ -16,7 +16,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html" aria-current="page">指标</a><a href="examples.html">案例</a><a href="download.html">下载</a><a href="about.html">关于</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html" aria-current="page">指标</a><a href="examples.html">案例</a><a href="download.html">启动指南</a><a href="about.html">关于</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../metrics.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
     </div>
   </header>
@@ -26,15 +26,15 @@
   <div class="shell">
 
     <h1>读懂评测指标</h1>
-    <p class="lede">按任务筛选或搜索名称。展开每个条目，可查看公式、分数含义和容易误解的地方。</p>
+    <p class="lede">按任务筛选或搜索名称。展开每个条目，可查看公式、分数含义和容易误解的地方。 <small><a href="examples.html#data-sources">数据来源与许可</a></small></p>
   </div>
 </section>
 
 <section class="section">
   <div class="shell">
     <div class="note" style="margin-bottom:26px">
-      <span class="note-title">主指标与排名依据</span>
-      运行前选的<b>主指标</b>决定初始排序。在结果页切换<b>排名依据</b>，表格和顶部的第一名会随之更新。工作台沿用同一批预测，原始主指标保留不变。
+      <span class="note-title">模型如何排名</span>
+      分类初始按准确率从高到低排列，回归初始按 RMSE 从低到高排列。在结果页切换<b>排名依据</b>，即可用同一批预测重新排序，无需重新训练。
     </div>
     <div class="metric-route"><strong>先判断你要比较什么</strong><p>分类可看类别是否正确，也可看概率是否可靠。回归中，点预测看 RMSE、MAE，分布预测看 CRPS 或分位数损失。</p><a href="workbench.html#outputs">在工作台找到 AUC 与概率</a> · <a href="examples.html#boxplot">看懂误差箱线图</a></div>
     <div class="searchline"><input type="search" data-search placeholder="搜索指标，例如 AUC、箱线图" aria-label="搜索指标"><span aria-live="polite" data-count></span></div>
@@ -43,7 +43,7 @@
       <button type="button" data-filter="classification" aria-pressed="false">分类</button>
       <button type="button" data-filter="regression" aria-pressed="false">回归</button>
       <button type="button" data-filter="diagnostics" aria-pressed="false">诊断</button>
-      <button type="button" data-filter="tabcuq" aria-pressed="false">TabCUQ</button>
+      <button type="button" data-filter="tabcuq" aria-pressed="false">UQ</button>
     </div>
 
     <p data-empty hidden>没有匹配项，请选择全部指标或清空搜索。</p><div class="metric-grid">
@@ -311,12 +311,12 @@
         <details>
           <summary>定义、公式与注意事项</summary>
           <div class="metric-body">
-            <p class="formula">&rho;<sub>0.1</sub>,  &rho;<sub>0.5</sub>,  &rho;<sub>0.9</sub></p>
+            <p class="formula">P50 = (1 / 2n) &Sigma;<sub>i</sub> |y<sub>i</sub> &minus; q<sub>0.5,i</sub>|</p>
             <dl class="meta">
               <dt>取值范围</dt><dd>0 或以上，与目标同单位</dd>
               <dt>方向</dt><dd>越低越好</dd>
             </dl>
-            <p><strong>怎么读　</strong>把三个值当作一组来读。P50 等于中位绝对误差的一半；P10 更重地惩罚高估，P90 更重地惩罚低估，两者合起来说明哪条尾部在失败。</p>
+            <p><strong>怎么读　</strong>用每行的预测中位数计算绝对误差，取平均后再除以 2。若三行绝对误差为 0、0、12，平均值为 4，P50 损失为 2。P10 对高估的惩罚更重，P90 对低估的惩罚更重。</p>
             <p><strong>注意事项　</strong>只看 P50 时：中位数可以很好，而两条尾部都错。P10 好也不代表 10% 分位数已经校准，那要看分位数校准误差。</p>
             
             
@@ -443,21 +443,21 @@
       <article class="metric" data-metric data-group="tabcuq" id="pointwise-coverage">
         <div class="metric-head">
           
-          <h3>逐点覆盖率</h3>
-          <p>在固定输入 x 处，多次重复模拟中区间包含真实条件均值的次数占比。</p>
+          <h3>TabCUQ · 逐点置信区间</h3>
+          <p>给定特征 x 时，估计条件均值的不确定性。</p>
         </div>
         <details>
           <summary>定义、公式与注意事项</summary>
           <div class="metric-body">
-            <p class="formula">coverage(x) = (1/R) &Sigma;<sub>r</sub> 1{ L<sub>r</sub>(x) &le; &mu;(x) &le; U<sub>r</sub>(x) }</p>
+            <p class="formula">&mu;(x) = E[Y | X = x] &nbsp; · &nbsp; [L(x), U(x)]</p>
             <dl class="meta">
-              <dt>取值范围</dt><dd>0 到 1</dd>
-              <dt>方向</dt><dd>接近名义水平（如 0.95）</dd>
+              <dt>取值范围</dt><dd>与目标同单位</dd>
+              <dt>方向</dt><dd>在相同置信水平下比较</dd>
             </dl>
-            <p><strong>怎么读　</strong>TabCUQ 模拟时知道每个 x 的真实条件均值。例如，固定 x 后重复 100 次，若有 94 个区间包含该均值，这一点的经验覆盖率就是 94%。</p>
-            <p><strong>注意事项　</strong>如果与「预测覆盖率」混淆：这里的目标是真实均值 &mu;(x)，而不是一个新观测 y。它还是逐点的：每个 x 都 95%，不等于整条曲线有 95% 的同时覆盖。</p>
+            <p><strong>怎么读　</strong>95% 指在重复抽样中，以相同方法构造的区间覆盖给定 x 处真实均值的目标比例。真实数据的条件均值未知，可在相同行上比较估计值和区间宽度。</p>
+            <p><strong>注意事项　</strong>不能用一次观测 Y 判断区间是否覆盖条件均值。逐点置信水平也不代表整条曲线的同时覆盖水平。</p>
             
-            <figure class="shot"><a href="../assets/img/zh/cuq-plot.png" data-zoom title="放大查看图片"><img src="../assets/img/zh/cuq-plot.png" width="2676" height="2034" alt="条件均值估计曲线与 95% 逐点区间阴影" loading="lazy"></a><figcaption>阴影带是估计条件均值周围的 95% 逐点区间。</figcaption></figure>
+            
           </div>
         </details>
       </article>
@@ -466,19 +466,19 @@
       <article class="metric" data-metric data-group="tabcuq" id="grid-coverage">
         <div class="metric-head">
           
-          <h3>网格平均逐点覆盖率</h3>
-          <p>评估网格上逐点覆盖率的平均值。</p>
+          <h3>Split Conformal · 实测覆盖率</h3>
+          <p>在 Y 已知的查询行中，预测区间包含该行实测值的比例。</p>
         </div>
         <details>
           <summary>定义、公式与注意事项</summary>
           <div class="metric-body">
-            <p class="formula">(1/G) &Sigma;<sub>g</sub> coverage(x<sub>g</sub>)</p>
+            <p class="formula">&Sigma;<sub>i &isin; S</sub> 1{Lᵢ &le; Yᵢ &le; Uᵢ} / |S|</p>
             <dl class="meta">
-              <dt>取值范围</dt><dd>0 到 1</dd>
-              <dt>方向</dt><dd>接近名义水平</dd>
+              <dt>取值范围</dt><dd>0 到 1，无已知 Y 时无法计算</dd>
+              <dt>方向</dt><dd>与目标水平比较</dd>
             </dl>
-            <p><strong>怎么读　</strong>作为一个数快速比较模型和上下文样本量。覆盖率表中每个单元格显示的就是它。</p>
-            <p><strong>注意事项　</strong>因为平均 95% 可能掩盖区间严重漏掉的区域。报告之前一定要看数字背后的曲线。</p>
+            <p><strong>怎么读　</strong>S 只包含有实测值的查询行。若 4 行中有 1 行 Y 缺失，其余 3 行中有 2 行的 Y 落入预测区间，实测覆盖率为 2/3。</p>
+            <p><strong>注意事项　</strong>95% 是样本可交换条件下对新观测的目标覆盖水平。指定行的结果只描述这些行。</p>
             
             
           </div>
@@ -490,18 +490,18 @@
         <div class="metric-head">
           
           <h3>平均区间宽度</h3>
-          <p>置信区间在网格上的平均宽度。</p>
+          <p>对各行区间的上限与下限之差取平均。</p>
         </div>
         <details>
           <summary>定义、公式与注意事项</summary>
           <div class="metric-body">
-            <p class="formula">width = mean( U(x<sub>g</sub>) &minus; L(x<sub>g</sub>) )</p>
+            <p class="formula">mean(Uᵢ &minus; Lᵢ)</p>
             <dl class="meta">
-              <dt>取值范围</dt><dd>0 或以上，与目标同单位</dd>
-              <dt>方向</dt><dd>越窄越锐利</dd>
+              <dt>取值范围</dt><dd>非负，与目标同单位</dd>
+              <dt>方向</dt><dd>越小表示区间越窄</dd>
             </dl>
-            <p><strong>怎么读　</strong>和覆盖率一起报告，绝不单独看。有意义的说法是：「在 95% 覆盖率下，这个模型的区间更窄」。</p>
-            <p><strong>注意事项　</strong>因为一个很窄、却漏掉真实均值的区间并不是成绩。更多上下文行通常会让区间更窄，但要靠覆盖率表确认这次是否真的成立。</p>
+            <p><strong>怎么读　</strong>固定目标列、查询行、区间类型和水平。预测区间在有实测值时还应报告覆盖率。</p>
+            <p><strong>注意事项　</strong>区间窄不能说明覆盖达标。均值的置信区间和单次观测的预测区间不能直接比较宽度来判断优劣。</p>
             
             
           </div>
@@ -512,7 +512,7 @@
 
     <div class="note" style="margin-top:34px">
       <span class="note-title">关于可比性</span>
-      所有分数都来自同一次记录划分中的留出测试行。只有当数据、目标定义和指标定义都相同时，两个数字才可以直接比较。拿不准时，把两个模型放进同一次比较里重跑。
+      比较模型分数时，使用相同的留出样本、目标列、数据划分和指标。比较区间时，还应保持查询行、区间类型和目标水平一致。
     </div>
   </div>
 </section>
@@ -523,7 +523,7 @@
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。目前仅限内部试用，请向项目组获取安装包。</p>
         </div>
         <div class="footer-col">
           <h4>用户指南</h4>
@@ -531,10 +531,10 @@
         </div>
         <div class="footer-col">
           <h4>项目</h4>
-<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+<a href="examples.html">科学案例</a><a href="examples.html#data-sources">数据来源与许可</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="mailto:nofish@zju.edu.cn">问题反馈</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 软件仅供授权内部试用</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
