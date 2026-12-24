@@ -18,7 +18,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Download</a><a href="about.html">About</a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Startup</a><a href="about.html">About</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><span lang="en" aria-current="page">English</span><a href="zh/index.html" lang="zh-CN" data-lang-switch>简体中文</a></div></details>
     </div>
   </header>
@@ -32,7 +32,7 @@
       <p class="lede">Compare tabular foundation models and traditional methods on your computer. Inspect prediction errors and quantify uncertainty in conditional means. This guide takes you from a CSV file to a result you can explain.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="guide.html">Quick Start <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost" href="download.html"><svg class="model-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 5v25m-10-10 10 10 10-10M6 30v10h36V30"/></svg>Download TabCompass</a>
+        <a class="btn btn-ghost" href="download.html">Startup instructions</a>
       </div>
       <div class="chips">
         <span class="chip">Python 3.10&ndash;3.13 · R 4.1+</span>
@@ -105,7 +105,7 @@
  </div>
  <noscript><p>Download the results without JavaScript. <a href="scores.csv">CSV</a></p></noscript>
  </section>
-      <p class="evidence">Recorded results from the TabCompass 1.0.0 Python API · CPU · One fixed split · <a href="examples.html#protocol">Methods</a></p>
+      <p class="evidence">Recorded results from the TabCompass 1.0.0 Python API · CPU · One fixed split · <a href="examples.html#protocol">Methods</a> · <a href="examples.html#data-sources">Data sources and licences</a></p>
     </div>
   </div>
 </section>
@@ -134,8 +134,8 @@
       <article class="card">
         <svg class="model-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" fill-opacity=".13" d="M5 27C20 26 21 5 43 6V22C23 17 23 39 5 41Z"/><path stroke="var(--art-accent)" d="M5 34C22 34 21 11 43 14"/><path d="M34 5v17m-3-17h6m-6 17h6"/></svg>
         <h3>How certain is the estimate?</h3>
-        <p>TabCUQ builds confidence intervals for the conditional mean. Simulations with a known mean let you check their coverage.</p>
-        <a class="card-link" href="workbench.html#inference">Try TabCUQ <span aria-hidden="true">&rarr;</span></a>
+        <p>TabCUQ estimates the average response for a given set of features. Split Conformal gives a prediction interval for one new observation.</p>
+        <a class="card-link" href="workbench.html#inference">Compare intervals <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
   </div>
@@ -155,7 +155,7 @@
         <h3>See the whole comparison at once.</h3>
         <p>The full metric table puts accuracy, balanced accuracy, macro F1, run time, device, and status side by side. Change the ranking metric to see whether the same model still leads.</p>
         <ul class="tick-list">
-          <li>The primary metric sets the initial ranking. Changing Rank by updates the leader.</li>
+          <li>Classification starts with accuracy and regression with RMSE. Switch metrics in the results without retraining.</li>
           <li>Run time and device are reported next to quality, so a small gain is not mistaken for a free one.</li>
           <li>Export all metrics as a table for your paper or report.</li>
         </ul>
@@ -179,16 +179,16 @@
 
     <div class="split">
       <div class="split-text">
-        <p class="eyebrow">TabCUQ</p>
-        <h3>How uncertain is the estimated mean?</h3>
-        <p>TabCUQ estimates the conditional mean and builds a confidence interval around it. Simulations compare models and context sizes by coverage and interval width.</p>
+        <p class="eyebrow">UQ</p>
+        <h3>An average or one new observation?</h3>
+        <p>In Auto MPG, cars with the same features can have different fuel economy. TabCUQ gives a confidence interval for their mean mpg. One measured value cannot tell us whether the interval covers that mean.</p>
         <ul class="tick-list">
-          <li>For a single future observation, use a split conformal prediction interval.</li>
-          <li>Check that coverage is near its target before comparing widths.</li>
+          <li>Use Split Conformal for one car. Only query rows with a known outcome count toward observed coverage.</li>
+          <li>95% is a target. Coverage measured on selected rows only describes those rows.</li>
           <li>Report the method, confidence level and context size alongside each interval.</li>
         </ul>
       </div>
-      <figure class="shot"><a href="assets/img/cuq-plot.png" data-zoom title="Enlarge screenshot"><img src="assets/img/cuq-plot.png" width="2676" height="2094" alt="Estimated conditional mean curve with a shaded 95 percent pointwise interval and context observations" loading="lazy"></a><figcaption><b>Estimated mean and 95% pointwise interval</b> for one sample, with context observations shown as gray dots.</figcaption></figure>
+      <figure class="shot"><a href="assets/img/uq-mean.png" data-zoom title="Enlarge screenshot"><img src="assets/img/uq-mean.png" width="2153" height="693" alt="Five conditional mean confidence intervals" loading="lazy"></a><figcaption><b>Auto MPG · TabCUQ.</b> 95% confidence intervals for mean mpg on five query rows. K-nearest neighbors, 100 context rows.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -196,20 +196,20 @@
 <section class="download-band">
   <div class="shell">
     <header class="section-head">
-      <p class="eyebrow">Download</p>
-      <h2>Download TabCompass</h2>
-      <p>Version 1.0.0. Python or R, each packaged for Windows, macOS and Linux. Extract the ZIP and follow the instructions for your system.</p>
+      <p class="eyebrow">TabCompass 1.0.0</p>
+      <h2>Internal evaluation</h2>
+      <p>Access is currently limited to approved testers. Please obtain the installer from the project team. If you already have it, continue to the startup instructions.</p>
     </header>
     <div class="dl-mini">
       <article>
         <h3>Python</h3>
-        <p>Windows, macOS and Linux. Pick the ZIP for your system, unzip it, and double-click <code>Start Windows.cmd</code>, <code>Start macOS.command</code> or run <code>sh "Start Linux.sh"</code>.</p>
-        <a class="btn btn-primary" href="download.html?interface=py">Python downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <p>Keep the extracted folder intact. Use the launcher for your system in the main folder.</p>
+        <a class="btn btn-primary" href="download.html#start">Python startup &rarr;</a>
       </article>
       <article>
         <h3>R</h3>
-        <p>An R interface to the same Python engine, with the launchers in the <code>R</code> folder. Windows, macOS and Linux.</p>
-        <a class="btn btn-ghost" href="download.html?interface=r">R downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <p>Open the R subfolder to launch the R interface. It uses the same local Python engine.</p>
+        <a class="btn btn-ghost" href="download.html#start">R startup &rarr;</a>
       </article>
     </div>
   </div>
@@ -221,7 +221,7 @@
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. Nothing is uploaded; results stay on your machine.</p>
+          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. For internal evaluation only. Request access from the project team.</p>
         </div>
         <div class="footer-col">
           <h4>User Guide</h4>
@@ -229,10 +229,10 @@
         </div>
         <div class="footer-col">
           <h4>Project</h4>
-<a href="examples.html">Examples</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="download.html">Python & R downloads</a>
+<a href="examples.html">Examples</a><a href="examples.html#data-sources">Data sources and licences</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="mailto:nofish@zju.edu.cn">Report a problem</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Internal evaluation only</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Software for internal evaluation only</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="Enlarged screenshot"><div class="zoom-bar"><button type="button" data-size>Original size</button><button type="button" data-close>Close ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
