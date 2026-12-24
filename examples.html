@@ -17,7 +17,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html">Metrics</a><a href="examples.html" aria-current="page">Examples</a><a href="download.html">Download</a><a href="about.html">About</a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html">Metrics</a><a href="examples.html" aria-current="page">Examples</a><a href="download.html">Startup</a><a href="about.html">About</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><span lang="en" aria-current="page">English</span><a href="zh/examples.html" lang="zh-CN" data-lang-switch>简体中文</a></div></details>
     </div>
   </header>
@@ -27,7 +27,7 @@
  <h1>What does a model score tell us?</h1>
  <p class="lede">Follow three scientific questions from the test split to the individual errors. Switch models to explore predictions saved from the same run.</p>
  <nav class="ex-links" aria-label="On this page">
- <a href="#air">Airfoil noise</a><a href="#steel">Steel defects</a><a href="#shift">Weather forecast</a><a href="#protocol">Methods and data</a>
+ <a href="#air">Airfoil noise</a><a href="#steel">Steel defects</a><a href="#shift">Weather forecast</a><a href="#protocol">Methods</a><a href="#data-sources">Data sources and licences</a>
  </nav></div></section>
  <div class="examples">
  <section id="air" class="section"><div class="shell">
@@ -143,18 +143,23 @@
  <section id="protocol" class="section section-alt"><div class="shell">
  <h2>How the examples were evaluated</h2>
  <p>The four-model comparisons and the box plot use the December 19, 2026 internal TabCompass 1.0.0 Python API run on CPU. Seed 42, tuning and stacking off. A reserved holdout flag selected test rows by extrapolation at 1, high tail. Neither the flag nor the target entered the features. Each model used the same rows. Default random splitting will change the task.</p>
- <p>The two ten-model tables and the weather plot use a separate script with train-only preprocessing, CPU baselines and four-member GPU ensembles for the two foundation models. All scores describe one split. This historical build differs from the installer offered for review. Pretraining overlap is unknown. Use the CSV to check the reported values.</p>
- <p class="credit">Data adapted from <a href="https://archive.ics.uci.edu/dataset/291/airfoil+self+noise" class="data-credit">Airfoil Self-Noise <span aria-hidden="true">↗</span></a> (Brooks, Pope &amp; Marcolini), <a href="https://archive.ics.uci.edu/dataset/198/steel+plates+faults" class="data-credit">Steel Plates Faults <span aria-hidden="true">↗</span></a> (Buscema, Terzi &amp; Tastle), <a href="https://archive.ics.uci.edu/dataset/514/bias+correction+of+numerical+prediction+model+temperature+forecast" class="data-credit">Bias correction of numerical prediction model temperature forecast <span aria-hidden="true">↗</span></a> · UCI Machine Learning Repository · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
- <p class="credit">Models · <a href="https://github.com/PriorLabs/TabPFN">TabPFN v2 (Prior Labs)</a> · <a href="https://github.com/soda-inria/tabicl">TabICL v2</a></p>
+ <p>The two ten-model tables and the weather plot use a separate script with train-only preprocessing, CPU baselines and four-member GPU ensembles for the two foundation models. All scores describe one split. These results come from a historical build and may differ from the current internal version. Pretraining overlap is unknown. Use the CSV to check the reported values.</p>
+ <p class="credit">Models · <a href="https://github.com/PriorLabs/TabPFN">TabPFN v2 (Prior Labs)</a> · <a href="https://huggingface.co/Prior-Labs/TabPFN-v2-reg/blob/main/LICENSE.txt">Built with PriorLabs-TabPFN</a> · <a href="https://github.com/soda-inria/tabicl">TabICL v2</a></p>
  <div class="ex-links"><a href="scores.csv" download>48 scores (CSV) &darr;</a><a href="workbench.html#validate">Compare your own data &rarr;</a></div>
- </div></section></div>
+ </div></section><section id="data-sources" class="section"><div class="shell">
+    <h2>Data sources and licences</h2>
+    <p>The five datasets used in the examples and screenshots are available from the UCI Machine Learning Repository under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The links below lead to the original records.</p>
+    <dl class="dataset-notices"><div><dt><a href="https://doi.org/10.24432/C56C76">Iris</a><br><small>R. A. Fisher (1936) · Measurements by Edgar Anderson</small></dt><dd>We used the bezdekIris file, renamed the columns and shortened the species labels. Screenshots show selected rows, classification results and errors.</dd></div><div><dt><a href="https://doi.org/10.24432/C5859H">Auto MPG</a><br><small>R. Quinlan (1993)</small></dt><dd>We removed car names, recoded origin and retained missing horsepower values. Screenshots show selected rows, fuel economy predictions and intervals.</dd></div><div><dt><a href="https://doi.org/10.24432/C5VW2C">Airfoil Self-Noise</a><br><small>T. Brooks · D. Pope · M. Marcolini (1989)</small></dt><dd>We selected 180 test measurements from the NASA wind tunnel data and paired them with rounded predictions to plot errors and compare models.</dd></div><div><dt><a href="https://doi.org/10.24432/C5J88N">Steel Plates Faults</a><br><small>M. Buscema · S. Terzi · W. Tastle (2010)</small></dt><dd>We converted seven indicator columns to class labels and summarized 486 test rows in confusion matrices and macro F1 scores.</dd></div><div><dt><a href="https://doi.org/10.24432/C59K76">Bias correction of numerical prediction model temperature forecast</a><br><small>UCI (2020) · Korea Meteorological Administration, LDAPS</small></dt><dd>We split the observations by date and report aggregate errors for 742 forecasts of next-day highs in August 2017. <a href="https://doi.org/10.1029/2019EA000740">Cho et al. (2020)</a></dd></div></dl>
+    <p class="credit">TabCompass generated the figures and screenshots. The software’s internal-use terms do not restrict the original datasets. No endorsement by the data providers is implied.</p>
+    <p class="credit"><a href="downloads/ATTRIBUTION.md">Full data credits and publication guidance</a> · Catalogue adapted from TFM Workbench by Zhou Qi (<a href="downloads/TFM-Workbench-LICENSE.txt">MIT</a>)</p>
+  </div></section></div>
   </main>
   <footer class="site-footer">
     <div class="shell">
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. Nothing is uploaded; results stay on your machine.</p>
+          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. For internal evaluation only. Request access from the project team.</p>
         </div>
         <div class="footer-col">
           <h4>User Guide</h4>
@@ -162,10 +167,10 @@
         </div>
         <div class="footer-col">
           <h4>Project</h4>
-<a href="examples.html">Examples</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="download.html">Python & R downloads</a>
+<a href="examples.html">Examples</a><a href="examples.html#data-sources">Data sources and licences</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="mailto:nofish@zju.edu.cn">Report a problem</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Internal evaluation only</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Software for internal evaluation only</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="Enlarged screenshot"><div class="zoom-bar"><button type="button" data-size>Original size</button><button type="button" data-close>Close ×</button></div><div class="zoom-body"><img alt=""></div></dialog>

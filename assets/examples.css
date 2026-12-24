@@ -103,3 +103,10 @@
  html[lang="zh-CN"] .examples-head h1{max-width:8em}
 }
 @media(max-width:360px){.cm th{font-size:.78rem}.cm{border-spacing:1px}.ex-plot{padding-inline:8px}}
+
+.dataset-notices{margin:1.5rem 0}
+.dataset-notices>div{display:grid;grid-template-columns:2fr 3fr;gap:2rem;padding:1rem 0;border-top:1px solid var(--line,#d5e2db)}
+.dataset-notices dt{font-weight:650}
+.dataset-notices small{font-weight:400;color:var(--muted)}
+.dataset-notices dd{margin:0}
+@media(max-width:720px){.dataset-notices>div{grid-template-columns:1fr;gap:.4rem}}

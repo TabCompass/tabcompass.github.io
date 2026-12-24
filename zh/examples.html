@@ -17,7 +17,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html" aria-current="page">案例</a><a href="download.html">下载</a><a href="about.html">关于</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html" aria-current="page">案例</a><a href="download.html">启动指南</a><a href="about.html">关于</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../examples.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
     </div>
   </header>
@@ -27,7 +27,7 @@
  <h1>一个分数，<span>能告诉我们什么？</span></h1>
  <p class="lede">从三个真实问题出发，先看哪些数据留作测试，再看模型错在哪里。点选模型，可以对照同一批样本上保存的预测。</p>
  <nav class="ex-links" aria-label="本页导航">
- <a href="#air">风洞噪声</a><a href="#steel">钢板缺陷</a><a href="#shift">气温预报</a><a href="#protocol">评测与数据来源</a>
+ <a href="#air">风洞噪声</a><a href="#steel">钢板缺陷</a><a href="#shift">气温预报</a><a href="#protocol">评测设置</a><a href="#data-sources">数据来源与许可</a>
  </nav></div></section>
  <div class="examples">
  <section id="air" class="section"><div class="shell">
@@ -143,18 +143,23 @@
  <section id="protocol" class="section section-alt"><div class="shell">
  <h2>这些结果是怎么得到的？</h2>
  <p>风洞、钢板的四模型对比及箱线图取自 2026 年 12 月 19 日组内 TabCompass 1.0.0 Python 接口的 CPU 记录。种子 42，关闭调参与 Stacking。预先将训练行标为 0，测试行标为 1。将 holdout 设为划分列，选择数值外推，阈值 1，留出高值端。划分列和目标列都排除在输入特征之外，各模型使用相同的行。默认随机划分会改变任务。</p>
- <p>两张十模型表与气温图来自独立脚本。预处理只在训练集拟合，常规模型用 CPU，两种基础模型用 GPU 和四成员集成。每个结果只对应一次划分。历史构建与当前送审安装包存在差异，公开数据是否与预训练材料重叠也未知。可下载汇总分数核对。</p>
- <p class="credit">数据选自 <a href="https://archive.ics.uci.edu/dataset/291/airfoil+self+noise" class="data-credit">Airfoil Self-Noise <span aria-hidden="true">↗</span></a> (Brooks, Pope &amp; Marcolini), <a href="https://archive.ics.uci.edu/dataset/198/steel+plates+faults" class="data-credit">Steel Plates Faults <span aria-hidden="true">↗</span></a> (Buscema, Terzi &amp; Tastle), <a href="https://archive.ics.uci.edu/dataset/514/bias+correction+of+numerical+prediction+model+temperature+forecast" class="data-credit">Bias correction of numerical prediction model temperature forecast <span aria-hidden="true">↗</span></a> · UCI Machine Learning Repository · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
- <p class="credit">模型 · <a href="https://github.com/PriorLabs/TabPFN">TabPFN v2 (Prior Labs)</a> · <a href="https://github.com/soda-inria/tabicl">TabICL v2</a></p>
+ <p>两张十模型表与气温图来自独立脚本。预处理只在训练集拟合，常规模型用 CPU，两种基础模型用 GPU 和四成员集成。每个结果只对应一次划分。这些结果来自历史构建，可能与当前内部试用版有所差异，公开数据是否与预训练材料重叠也未知。可下载汇总分数核对。</p>
+ <p class="credit">模型 · <a href="https://github.com/PriorLabs/TabPFN">TabPFN v2 (Prior Labs)</a> · <a href="https://huggingface.co/Prior-Labs/TabPFN-v2-reg/blob/main/LICENSE.txt">Built with PriorLabs-TabPFN</a> · <a href="https://github.com/soda-inria/tabicl">TabICL v2</a></p>
  <div class="ex-links"><a href="../scores.csv" download>查看 48 条成绩（CSV） &darr;</a><a href="workbench.html#validate">评估自己的数据 &rarr;</a></div>
- </div></section></div>
+ </div></section><section id="data-sources" class="section"><div class="shell">
+    <h2>数据来源与许可</h2>
+    <p>案例和截图使用的以下五份数据均来自 UCI 机器学习库，原始数据采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。点击数据集名称可查看原始记录。</p>
+    <dl class="dataset-notices"><div><dt><a href="https://doi.org/10.24432/C56C76">Iris</a><br><small>R. A. Fisher (1936) · 测量者 Edgar Anderson</small></dt><dd>采用 bezdekIris 文件，调整列名并简写品种标签。截图展示部分记录、分类结果和误差。</dd></div><div><dt><a href="https://doi.org/10.24432/C5859H">Auto MPG</a><br><small>R. Quinlan (1993)</small></dt><dd>去掉车名，将产地代码转成地区名，保留马力缺失值。截图展示部分记录、油耗预测和区间。</dd></div><div><dt><a href="https://doi.org/10.24432/C5VW2C">Airfoil Self-Noise</a><br><small>T. Brooks · D. Pope · M. Marcolini (1989)</small></dt><dd>从 NASA 风洞数据中选取 180 个测试实测值，配对展示经舍入的预测值，并绘制误差图、比较模型。</dd></div><div><dt><a href="https://doi.org/10.24432/C5J88N">Steel Plates Faults</a><br><small>M. Buscema · S. Terzi · W. Tastle (2010)</small></dt><dd>将七个指示列转为类别标签，用 486 个测试样本汇总混淆矩阵和宏 F1。</dd></div><div><dt><a href="https://doi.org/10.24432/C59K76">Bias correction of numerical prediction model temperature forecast</a><br><small>UCI (2020) · 韩国气象厅 LDAPS</small></dt><dd>按日期划分，汇总 2017 年 8 月 742 个次日最高气温预报的误差。 <a href="https://doi.org/10.1029/2019EA000740">Cho et al. (2020)</a></dd></div></dl>
+    <p class="credit">图表和截图由 TabCompass 团队制作。软件内部试用条款不限制原始数据的许可权利。数据提供方未因此为本项目背书。</p>
+    <p class="credit"><a href="../downloads/ATTRIBUTION.md">完整数据署名与发表说明</a> · 目录改编自周淇的 TFM Workbench (<a href="../downloads/TFM-Workbench-LICENSE.txt">MIT</a>)</p>
+  </div></section></div>
   </main>
   <footer class="site-footer">
     <div class="shell">
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。目前仅限内部试用，请向项目组获取安装包。</p>
         </div>
         <div class="footer-col">
           <h4>用户指南</h4>
@@ -162,10 +167,10 @@
         </div>
         <div class="footer-col">
           <h4>项目</h4>
-<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+<a href="examples.html">科学案例</a><a href="examples.html#data-sources">数据来源与许可</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="mailto:nofish@zju.edu.cn">问题反馈</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 软件仅供授权内部试用</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>

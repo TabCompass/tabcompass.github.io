@@ -16,7 +16,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html" aria-current="page">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Download</a><a href="about.html">About</a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Quick Start</a><a href="workbench.html">User Guide</a><a href="metrics.html" aria-current="page">Metrics</a><a href="examples.html">Examples</a><a href="download.html">Startup</a><a href="about.html">About</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><span lang="en" aria-current="page">English</span><a href="zh/metrics.html" lang="zh-CN" data-lang-switch>简体中文</a></div></details>
     </div>
   </header>
@@ -26,15 +26,15 @@
   <div class="shell">
 
     <h1>Understand your scores</h1>
-    <p class="lede">Filter by task or search by name. Open a definition for the formula, interpretation and common pitfalls.</p>
+    <p class="lede">Filter by task or search by name. Open a definition for the formula, interpretation and common pitfalls. <small><a href="examples.html#data-sources">Data sources and licences</a></small></p>
   </div>
 </section>
 
 <section class="section">
   <div class="shell">
     <div class="note" style="margin-bottom:26px">
-      <span class="note-title">Primary metric and display ranking</span>
-      The <b>primary metric</b> sets the initial ranking. Change <b>Rank by</b> to update the table and the models shown first. The workbench reuses the same predictions and preserves the original metric.
+      <span class="note-title">How models are ranked</span>
+      Classification starts with accuracy, highest first. Regression starts with RMSE, lowest first. Change <b>Rank by</b> on the results page to reorder the same predictions without retraining.
     </div>
     <div class="metric-route"><strong>Choose the question first</strong><p>Classification uses labels or probabilities. For regression, compare point errors with RMSE or MAE, and distributions with CRPS or quantile loss.</p><a href="workbench.html#outputs">Find AUC in the workbench</a> · <a href="examples.html#boxplot">Read an error box plot</a></div>
     <div class="searchline"><input type="search" data-search placeholder="Search metrics, e.g. AUC" aria-label="Search metrics"><span aria-live="polite" data-count></span></div>
@@ -43,7 +43,7 @@
       <button type="button" data-filter="classification" aria-pressed="false">Classification</button>
       <button type="button" data-filter="regression" aria-pressed="false">Regression</button>
       <button type="button" data-filter="diagnostics" aria-pressed="false">Diagnostics</button>
-      <button type="button" data-filter="tabcuq" aria-pressed="false">TabCUQ</button>
+      <button type="button" data-filter="tabcuq" aria-pressed="false">UQ</button>
     </div>
 
     <p data-empty hidden>No matches. Try All or clear the search.</p><div class="metric-grid">
@@ -311,12 +311,12 @@
         <details>
           <summary>Definition, formula and cautions</summary>
           <div class="metric-body">
-            <p class="formula">&rho;<sub>0.1</sub>,  &rho;<sub>0.5</sub>,  &rho;<sub>0.9</sub></p>
+            <p class="formula">P50 = (1 / 2n) &Sigma;<sub>i</sub> |y<sub>i</sub> &minus; q<sub>0.5,i</sub>|</p>
             <dl class="meta">
               <dt>Range</dt><dd>0 or more, in target units</dd>
               <dt>Direction</dt><dd>Lower is better</dd>
             </dl>
-            <p><strong>How to read it.</strong> The three values as a set. P50 is half the median absolute error. P10 penalizes over-prediction more heavily, and P90 penalizes under-prediction, so together they show which tail is failing.</p>
+            <p><strong>How to read it.</strong> For P50, take half the mean absolute error of the predicted medians. Absolute errors of 0, 0 and 12 average to 4, giving a P50 loss of 2. P10 penalizes overestimates more, while P90 penalizes underestimates more.</p>
             <p><strong>When it misleads.</strong> If you read only P50: the median can be excellent while both tails are wrong. A good P10 score alone cannot establish calibration. Check the quantile calibration error too.</p>
             
             
@@ -443,21 +443,21 @@
       <article class="metric" data-metric data-group="tabcuq" id="pointwise-coverage">
         <div class="metric-head">
           
-          <h3>Pointwise coverage</h3>
-          <p>At a fixed input x, the fraction of simulation runs whose interval covers the true conditional mean.</p>
+          <h3>TabCUQ · Pointwise confidence interval</h3>
+          <p>Uncertainty in the mean response at a fixed input x.</p>
         </div>
         <details>
           <summary>Definition, formula and cautions</summary>
           <div class="metric-body">
-            <p class="formula">coverage(x) = (1/R) &Sigma;<sub>r</sub> 1{ L<sub>r</sub>(x) &le; &mu;(x) &le; U<sub>r</sub>(x) }</p>
+            <p class="formula">&mu;(x) = E[Y | X = x] &nbsp; · &nbsp; [L(x), U(x)]</p>
             <dl class="meta">
-              <dt>Range</dt><dd>0 to 1</dd>
-              <dt>Direction</dt><dd>Close to the nominal level (e.g. 0.95)</dd>
+              <dt>Range</dt><dd>Target units</dd>
+              <dt>Direction</dt><dd>Compare like confidence levels</dd>
             </dl>
-            <p><strong>How to read it.</strong> The TabCUQ simulation supplies the true mean at each x. If 94 of 100 intervals cover it, estimated coverage at this x is 94%.</p>
-            <p><strong>When it misleads.</strong> If it is confused with prediction coverage: the target is the true mean &mu;(x), not a new observation y. It is also pointwise, so 95% at each x does not mean the whole curve is covered 95% of the time.</p>
+            <p><strong>How to read it.</strong> A 95% procedure aims to cover the true mean at x in 95% of repeated samples. On real data the mean is unknown. Compare estimates and interval widths on the same rows.</p>
+            <p><strong>When it misleads.</strong> A single observed Y cannot tell you whether the interval covered the mean. Pointwise confidence does not imply simultaneous coverage of the whole curve.</p>
             
-            <figure class="shot"><a href="assets/img/cuq-plot.png" data-zoom title="Enlarge screenshot"><img src="assets/img/cuq-plot.png" width="2676" height="2094" alt="Estimated conditional mean with shaded pointwise interval" loading="lazy"></a><figcaption>The shaded band is a 95% pointwise interval around the estimated conditional mean.</figcaption></figure>
+            
           </div>
         </details>
       </article>
@@ -466,19 +466,19 @@
       <article class="metric" data-metric data-group="tabcuq" id="grid-coverage">
         <div class="metric-head">
           
-          <h3>Grid-average pointwise coverage</h3>
-          <p>Average of pointwise coverage over the evaluation grid.</p>
+          <h3>Split Conformal · Observed coverage</h3>
+          <p>The share of query rows with known Y whose prediction interval contains Y.</p>
         </div>
         <details>
           <summary>Definition, formula and cautions</summary>
           <div class="metric-body">
-            <p class="formula">(1/G) &Sigma;<sub>g</sub> coverage(x<sub>g</sub>)</p>
+            <p class="formula">&Sigma;<sub>i &isin; S</sub> 1{Lᵢ &le; Yᵢ &le; Uᵢ} / |S|</p>
             <dl class="meta">
-              <dt>Range</dt><dd>0 to 1</dd>
-              <dt>Direction</dt><dd>Close to the nominal level</dd>
+              <dt>Range</dt><dd>0 to 1, undefined if no Y is known</dd>
+              <dt>Direction</dt><dd>Compare with the target level</dd>
             </dl>
-            <p><strong>How to read it.</strong> As a one-number summary for comparing models and context sizes. It is the value shown in each cell of the coverage table.</p>
-            <p><strong>When it misleads.</strong> Because an average of 95% can hide regions where the interval misses badly. Always inspect the curve behind the number before reporting it.</p>
+            <p><strong>How to read it.</strong> S includes only query rows with known outcomes. If two of three measured outcomes fall inside their intervals and a fourth outcome is missing, coverage is 2/3.</p>
+            <p><strong>When it misleads.</strong> 95% is a target for new observations under exchangeability. Coverage on selected rows describes only those rows.</p>
             
             
           </div>
@@ -490,18 +490,18 @@
         <div class="metric-head">
           
           <h3>Mean interval width</h3>
-          <p>Average width of the confidence interval across the grid.</p>
+          <p>Average distance between the upper and lower endpoints.</p>
         </div>
         <details>
           <summary>Definition, formula and cautions</summary>
           <div class="metric-body">
-            <p class="formula">width = mean( U(x<sub>g</sub>) &minus; L(x<sub>g</sub>) )</p>
+            <p class="formula">mean(Uᵢ &minus; Lᵢ)</p>
             <dl class="meta">
-              <dt>Range</dt><dd>0 or more, in target units</dd>
-              <dt>Direction</dt><dd>Lower is sharper</dd>
+              <dt>Range</dt><dd>Nonnegative, in target units</dd>
+              <dt>Direction</dt><dd>Narrower means more precise intervals</dd>
             </dl>
-            <p><strong>How to read it.</strong> Next to coverage, never alone. The useful statement is &ldquo;at 95% coverage, this model gives the narrower interval&rdquo;.</p>
-            <p><strong>When it misleads.</strong> Because a narrow interval that misses the truth is not an achievement. More context rows usually sharpen the interval, but the coverage table is what tells you whether that held.</p>
+            <p><strong>How to read it.</strong> Keep the target, query rows, interval type and level fixed. For prediction intervals also report coverage when Y is available.</p>
+            <p><strong>When it misleads.</strong> Width alone cannot establish validity. A confidence interval for a mean and a prediction interval for a single observation answer different questions.</p>
             
             
           </div>
@@ -512,7 +512,7 @@
 
     <div class="note" style="margin-top:34px">
       <span class="note-title">A note on comparability</span>
-      Scores are computed on the held-out test rows of one recorded split. Two numbers are comparable only when they come from the same data, the same target definition, and the same metric definition. When in doubt, re-run both models in one comparison.
+      Compare model scores on the same held-out rows, with the same target, data split and metric. For intervals, match the query rows, interval type and target level.
     </div>
   </div>
 </section>
@@ -523,7 +523,7 @@
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass home"><img class="brand-mark" src="assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. Nothing is uploaded; results stay on your machine.</p>
+          <p class="footer-note">A local workbench for tabular model comparison and uncertainty quantification. For internal evaluation only. Request access from the project team.</p>
         </div>
         <div class="footer-col">
           <h4>User Guide</h4>
@@ -531,10 +531,10 @@
         </div>
         <div class="footer-col">
           <h4>Project</h4>
-<a href="examples.html">Examples</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="download.html">Python & R downloads</a>
+<a href="examples.html">Examples</a><a href="examples.html#data-sources">Data sources and licences</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ preprint</a><a href="mailto:nofish@zju.edu.cn">Report a problem</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Internal evaluation only</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · Software for internal evaluation only</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="Enlarged screenshot"><div class="zoom-bar"><button type="button" data-size>Original size</button><button type="button" data-close>Close ×</button></div><div class="zoom-body"><img alt=""></div></dialog>

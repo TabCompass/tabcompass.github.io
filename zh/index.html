@@ -18,7 +18,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-      <nav class="nav" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html">案例</a><a href="download.html">下载</a><a href="about.html">关于</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="guide.html">快速开始</a><a href="workbench.html">用户指南</a><a href="metrics.html">指标</a><a href="examples.html">案例</a><a href="download.html">启动指南</a><a href="about.html">关于</a></nav>
       <details class="lang-switch"><summary>Language</summary><div class="lang-menu"><a href="../index.html" lang="en" data-lang-switch>English</a><span lang="zh-CN" aria-current="page">简体中文</span></div></details>
     </div>
   </header>
@@ -32,7 +32,7 @@
       <p class="lede">在自己的电脑上比较表格基础模型与传统方法，查看预测误差，并量化条件均值的不确定性。跟随这份指南，从一张 CSV 开始，读懂第一次评测的结果。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="guide.html">快速开始 <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost" href="download.html"><svg class="model-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 5v25m-10-10 10 10 10-10M6 30v10h36V30"/></svg>下载 TabCompass</a>
+        <a class="btn btn-ghost" href="download.html">启动指南</a>
       </div>
       <div class="chips">
         <span class="chip">Python 3.10&ndash;3.13 · R 4.1+</span>
@@ -105,7 +105,7 @@
  </div>
  <noscript><p>浏览器未开启 JavaScript，可直接下载结果表。 <a href="../scores.csv">CSV</a></p></noscript>
  </section>
-      <p class="evidence">TabCompass 1.0.0 Python 接口的历史实测结果 · CPU · 单次固定划分 · <a href="examples.html#protocol">评测设置</a></p>
+      <p class="evidence">TabCompass 1.0.0 Python 接口的历史实测结果 · CPU · 单次固定划分 · <a href="examples.html#protocol">评测设置</a> · <a href="examples.html#data-sources">数据来源与许可</a></p>
     </div>
   </div>
 </section>
@@ -134,8 +134,8 @@
       <article class="card">
         <svg class="model-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" fill-opacity=".13" d="M5 27C20 26 21 5 43 6V22C23 17 23 39 5 41Z"/><path stroke="var(--art-accent)" d="M5 34C22 34 21 11 43 14"/><path d="M34 5v17m-3-17h6m-6 17h6"/></svg>
         <h3>估计有多确定？</h3>
-        <p>TabCUQ 为条件均值构造置信区间。在已知真实均值的模拟数据上，还能检验区间的覆盖率。</p>
-        <a class="card-link" href="workbench.html#inference">试用 TabCUQ <span aria-hidden="true">&rarr;</span></a>
+        <p>TabCUQ 估计给定特征下的平均结果，Split Conformal 给出单次新观测的预测区间。</p>
+        <a class="card-link" href="workbench.html#inference">比较两种区间 <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
   </div>
@@ -155,7 +155,7 @@
         <h3>一次看完整个比较。</h3>
         <p>完整指标表把准确率、平衡准确率、宏 F1、运行时间、计算设备和状态并排放在一起。切换排名指标，看看领先的模型是否发生变化。</p>
         <ul class="tick-list">
-          <li>主指标决定初始排序，切换排名依据后会更新当前第一名。</li>
+          <li>分类默认按准确率排名，回归默认按 RMSE 排名。切换指标无需重新训练。</li>
           <li>运行时间和计算设备与质量并列展示，避免把微小的提升当成没有代价的收益。</li>
           <li>可导出全部指标，直接放进论文或报告。</li>
         </ul>
@@ -179,16 +179,16 @@
 
     <div class="split">
       <div class="split-text">
-        <p class="eyebrow">TabCUQ</p>
-        <h3>报告一个区间，而不只是一个点。</h3>
-        <p>TabCUQ 为条件均值构造置信区间。在模拟实验里，比较不同模型和上下文样本量下的覆盖率与区间宽度。</p>
+        <p class="eyebrow">UQ</p>
+        <h3>估计平均值，还是预测一次观测？</h3>
+        <p>以 Auto MPG 为例，特征相同的汽车也可能有不同的燃油经济性。TabCUQ 给出平均 mpg 的置信区间。真实均值未知，单次观测 Y 无法验证该区间是否覆盖均值。</p>
         <ul class="tick-list">
-          <li>需要预测单次新观测时，查看 Split Conformal 预测区间。</li>
-          <li>先看覆盖率是否接近目标，再比较区间宽度。</li>
+          <li>预测一辆车的 mpg 时使用 Split Conformal。实测覆盖率只计入 Y 已知的查询行。</li>
+          <li>95% 是目标水平，指定行的实测覆盖率只描述这些行。</li>
           <li>报告区间时，注明方法、置信水平和用于拟合的样本数。</li>
         </ul>
       </div>
-      <figure class="shot"><a href="../assets/img/zh/cuq-plot.png" data-zoom title="放大查看图片"><img src="../assets/img/zh/cuq-plot.png" width="2676" height="2034" alt="条件均值估计曲线、95% 逐点区间阴影与上下文观测点" loading="lazy"></a><figcaption><b>估计均值与 95% 逐点区间</b>，灰色圆点表示用于估计的上下文观测。</figcaption></figure>
+      <figure class="shot"><a href="../assets/img/zh/uq-mean.png" data-zoom title="放大查看图片"><img src="../assets/img/zh/uq-mean.png" width="2153" height="693" alt="五条记录对应的条件均值置信区间" loading="lazy"></a><figcaption><b>Auto MPG · TabCUQ。</b>5 条查询记录各自对应的条件均值 95% 置信区间。模型为 K 近邻，上下文样本量为 100。</figcaption></figure>
     </div>
   </div>
 </section>
@@ -196,20 +196,20 @@
 <section class="download-band">
   <div class="shell">
     <header class="section-head">
-      <p class="eyebrow">下载</p>
-      <h2>下载 TabCompass</h2>
-      <p>版本 1.0.0。Python 或 R，分别提供 Windows、macOS、Linux 三种安装包。<br>完整解压后按系统说明启动。</p>
+      <p class="eyebrow">TabCompass 1.0.0</p>
+      <h2>内部试用</h2>
+      <p>目前仅限内部试用，请向项目组获取安装包。已有安装包可直接查看启动步骤。</p>
     </header>
     <div class="dl-mini">
       <article>
         <h3>Python</h3>
-        <p>Windows、macOS、Linux。下载对应系统的安装包，解压后双击 <code>Start Windows.cmd</code>、<code>Start macOS.command</code>，或运行 <code>sh "Start Linux.sh"</code>。</p>
-        <a class="btn btn-primary" href="download.html?interface=py">Python 下载 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <p>完整解压安装包，在主目录中选择适用于当前系统的启动文件。</p>
+        <a class="btn btn-primary" href="download.html#start">Python 启动步骤 &rarr;</a>
       </article>
       <article>
         <h3>R</h3>
-        <p>R 接口调用同一个 Python 引擎，启动文件在 <code>R</code> 文件夹内。覆盖 Windows、macOS、Linux。</p>
-        <a class="btn btn-ghost" href="download.html?interface=r">R 下载 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <p>进入 R 子目录，使用对应系统的启动文件。R 接口共用同一个本地 Python 引擎。</p>
+        <a class="btn btn-ghost" href="download.html#start">R 启动步骤 &rarr;</a>
       </article>
     </div>
   </div>
@@ -221,7 +221,7 @@
       <div class="footer-grid">
         <div>
           <div class="identity"><a class="brand" href="index.html" aria-label="TabCompass 首页"><img class="brand-mark" src="../assets/img/favicon.svg" width="27" height="24" alt=""><span>TabCompass</span><span class="brand-divider" aria-hidden="true">|</span></a><a class="lab-link" href="https://zijguo.github.io/"><img src="../assets/img/infer-lab-reverse.svg" width="1729" height="409" alt="Infer² Lab"></a></div>
-          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。数据不上传，结果保存在你自己的电脑上。</p>
+          <p class="footer-note">面向表格模型比较与不确定性量化的本地工作台。目前仅限内部试用，请向项目组获取安装包。</p>
         </div>
         <div class="footer-col">
           <h4>用户指南</h4>
@@ -229,10 +229,10 @@
         </div>
         <div class="footer-col">
           <h4>项目</h4>
-<a href="examples.html">科学案例</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="download.html">Python 与 R 下载</a>
+<a href="examples.html">科学案例</a><a href="examples.html#data-sources">数据来源与许可</a><a href="https://arxiv.org/abs/2610.39558">TabCUQ 预印本</a><a href="mailto:nofish@zju.edu.cn">问题反馈</a>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 仅供授权内部试用</span></div>
+      <div class="footer-bottom"><span>© 2026 Infer² Lab</span><span>TabCompass 1.0.0 · 软件仅供授权内部试用</span></div>
     </div>
   </footer>
   <dialog id="screenshot" aria-label="放大截图"><div class="zoom-bar"><button type="button" data-size>原图尺寸</button><button type="button" data-close>关闭 ×</button></div><div class="zoom-body"><img alt=""></div></dialog>
